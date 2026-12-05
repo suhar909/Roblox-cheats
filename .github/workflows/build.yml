@@ -1,0 +1,21 @@
+name: Build Locker
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Compile with MSVC
+        run: |
+          cl.exe /O2 /EHsc /Fe:locker.exe locker.cpp
+          
+      - name: Upload executable
+        uses: actions/upload-artifact@v3
+        with:
+          name: locker-exe
+          path: locker.exe
