@@ -1,0 +1,88 @@
+local EventConfig = {}
+
+EventConfig.ORDER = { "Tornado", "MeteorRain", "Tsunami", "BlackHole", "GravityAnomaly", "SandStorm", "Earthquake", "CreatureInvasion" }
+
+EventConfig.EVENTS = {
+	Tornado = {
+		Name = "Tornado",
+		Icon = "🌪",
+		Duration = 45,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "A spinning vortex that sucks in everything nearby",
+		Color = Color3.fromRGB(160, 160, 180),
+	},
+	MeteorRain = {
+		Name = "Meteor Rain",
+		Icon = "☄️",
+		Duration = 40,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Flaming meteors crash down and explode",
+		Color = Color3.fromRGB(255, 120, 60),
+	},
+	Tsunami = {
+		Name = "Tsunami",
+		Icon = "🌊",
+		Duration = 50,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "A giant wall of water sweeps across the map",
+		Color = Color3.fromRGB(60, 160, 255),
+	},
+	BlackHole = {
+		Name = "Black Hole",
+		Icon = "🕳",
+		Duration = 35,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Consumes nearby objects. Escape the pull!",
+		Color = Color3.fromRGB(60, 40, 90),
+	},
+	GravityAnomaly = {
+		Name = "Gravity Anomaly",
+		Icon = "🌙",
+		Duration = 45,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Gravity drops. Everything floats.",
+		Color = Color3.fromRGB(120, 120, 255),
+	},
+	SandStorm = {
+		Name = "Sand Storm",
+		Icon = "🏜",
+		Duration = 40,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Blinding wind pushes everything sideways",
+		Color = Color3.fromRGB(210, 180, 120),
+	},
+	Earthquake = {
+		Name = "Earthquake",
+		Icon = "🌎",
+		Duration = 30,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "The ground shakes and objects tumble",
+		Color = Color3.fromRGB(150, 100, 70),
+	},
+	CreatureInvasion = {
+		Name = "Creature Invasion",
+		Icon = "👹",
+		Duration = 60,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 2,
+		Desc = "Hostile creatures storm the map",
+		Color = Color3.fromRGB(200, 60, 60),
+	},
+}
+
+return EventConfig
