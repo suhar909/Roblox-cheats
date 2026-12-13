@@ -1,746 +1,33 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Workspace" referent="RBX33"><Properties><string name="Name">Workspace</string></Properties></Item><Item class="ReplicatedStorage" referent="RBX34"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX5"><Properties><string name="Name">Config</string></Properties><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">GameConfig</string><ProtectedString name="Source">local GameConfig = {}
-
-GameConfig.GAME_NAME = "Ragdoll Physics Sandbox"
-
-GameConfig.MAX_RAGDOLLS = 14
-GameConfig.MAX_DEBRIS = 140
-GameConfig.DEBRIS_LIFETIME = 18
-GameConfig.MAX_OBJECTS_PER_PLAYER = 30
-GameConfig.MAX_NPCS = 24
-GameConfig.IMPACT_DAMAGE_THRESHOLD = 34
-GameConfig.IMPACT_DAMAGE_SCALE = 1.6
-GameConfig.RAGDOLL_ON_HEAVY_HIT = 55
-
-GameConfig.DEFAULT_MAP = "Sandbox"
-
-GameConfig.SOUNDS = {
-	ping = "rbxasset://sounds/electronicpingshort.wav",
-	impact = "rbxasset://sounds/impact_water.mp3",
-	swoosh = "rbxasset://sounds/swoosh.wav",
-	snap = "rbxasset://sounds/snap.mp3",
-	splat = "rbxasset://sounds/splat.wav",
-	boom = "rbxasset://sounds/bass.mp3",
-	ouch = "rbxasset://sounds/uuhhh.mp3",
-}
-
-GameConfig.PERMISSION_DEFAULTS = {
-	AllowSpawning = true,
-	AllowEvents = true,
-	AllowVehicles = true,
-	AllowObjectControl = true,
-}
-
-return GameConfig
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX2"><Properties><string name="Name">WeaponConfig</string><ProtectedString name="Source">local WeaponConfig = {}
-
-WeaponConfig.ORDER = { "Pistol", "Rifle", "SniperRifle", "LaserBlaster", "Railgun", "PlasmaCannon", "PlasmaSword", "Katana" }
-
-WeaponConfig.WEAPONS = {
-	Pistol = {
-		Class = "Gun",
-		Damage = 16,
-		HeadMult = 2,
-		Range = 300,
-		Cooldown = 0.35,
-		Auto = false,
-		Knockback = 18,
-		RagdollForce = 45,
-		BodyColor = Color3.fromRGB(90, 95, 105),
-		AccentColor = Color3.fromRGB(255, 170, 60),
-		BarrelOffset = CFrame.new(0, -0.15, -1.4),
-		Desc = "Compact semi-automatic sidearm",
-	},
-	Rifle = {
-		Class = "Gun",
-		Damage = 13,
-		HeadMult = 1.8,
-		Range = 500,
-		Cooldown = 0.13,
-		Auto = true,
-		Knockback = 12,
-		RagdollForce = 45,
-		BodyColor = Color3.fromRGB(60, 64, 72),
-		AccentColor = Color3.fromRGB(90, 200, 255),
-		BarrelOffset = CFrame.new(0, -0.1, -1.9),
-		Desc = "Fast full-auto rifle",
-	},
-	SniperRifle = {
-		Class = "Gun",
-		Damage = 55,
-		HeadMult = 2.5,
-		Range = 1200,
-		Cooldown = 1.4,
-		Auto = false,
-		Knockback = 55,
-		RagdollForce = 70,
-		BodyColor = Color3.fromRGB(45, 48, 56),
-		AccentColor = Color3.fromRGB(160, 255, 200),
-		BarrelOffset = CFrame.new(0, -0.1, -2.6),
-		Desc = "Long range, huge impact",
-	},
-	LaserBlaster = {
-		Class = "Gun",
-		Damage = 20,
-		HeadMult = 1.5,
-		Range = 400,
-		Cooldown = 0.22,
-		Auto = true,
-		Knockback = 20,
-		RagdollForce = 50,
-		BodyColor = Color3.fromRGB(35, 40, 60),
-		AccentColor = Color3.fromRGB(255, 80, 80),
-		BeamColor = Color3.fromRGB(255, 80, 80),
-		BarrelOffset = CFrame.new(0, -0.1, -1.6),
-		Desc = "Rapid red laser bolts",
-	},
-	Railgun = {
-		Class = "Gun",
-		Damage = 85,
-		HeadMult = 2,
-		Range = 2000,
-		Cooldown = 2.6,
-		Auto = false,
-		Knockback = 140,
-		RagdollForce = 120,
-		Pierce = true,
-		BodyColor = Color3.fromRGB(55, 55, 65),
-		AccentColor = Color3.fromRGB(120, 160, 255),
-		BeamColor = Color3.fromRGB(120, 160, 255),
-		BarrelOffset = CFrame.new(0, -0.12, -2.8),
-		Desc = "Pierces everything, launches dummies",
-	},
-	PlasmaCannon = {
-		Class = "Launcher",
-		Damage = 60,
-		HeadMult = 1,
-		Range = 800,
-		Cooldown = 2.2,
-		Auto = false,
-		Knockback = 30,
-		BlastRadius = 22,
-		ProjectileSpeed = 140,
-		BodyColor = Color3.fromRGB(70, 45, 100),
-		AccentColor = Color3.fromRGB(180, 100, 255),
-		BeamColor = Color3.fromRGB(180, 100, 255),
-		BarrelOffset = CFrame.new(0, -0.15, -2.2),
-		Desc = "Explosive plasma orbs",
-	},
-	PlasmaSword = {
-		Class = "Melee",
-		Damage = 34,
-		Range = 9,
-		Cooldown = 0.45,
-		Knockback = 45,
-		RagdollForce = 60,
-		BodyColor = Color3.fromRGB(30, 30, 40),
-		AccentColor = Color3.fromRGB(0, 255, 200),
-		BladeColor = Color3.fromRGB(0, 255, 200),
-		Desc = "Sizzling energy blade",
-	},
-	Katana = {
-		Class = "Melee",
-		Damage = 26,
-		Range = 8,
-		Cooldown = 0.4,
-		Knockback = 38,
-		RagdollForce = 55,
-		BodyColor = Color3.fromRGB(120, 90, 60),
-		AccentColor = Color3.fromRGB(220, 220, 230),
-		BladeColor = Color3.fromRGB(220, 220, 230),
-		Desc = "Swift steel katana",
-	},
-}
-
-WeaponConfig.TOOL_ORDER = { "Grabber", "GravityGun", "MegaMagnet", "Hammer", "Freezer", "Healer", "Scanner", "Mover" }
-
-WeaponConfig.TOOLS = {
-	Grabber = { Desc = "Hold, rotate and throw dummies &amp; objects", Color = Color3.fromRGB(255, 200, 60) },
-	GravityGun = { Desc = "Grab objects and launch them at speed", Color = Color3.fromRGB(120, 200, 255) },
-	MegaMagnet = { Desc = "Toggle a magnetic field that pulls objects", Color = Color3.fromRGB(255, 90, 160) },
-	Hammer = { Desc = "Massive knockback smash", Color = Color3.fromRGB(200, 120, 70) },
-	Freezer = { Desc = "Freeze or unfreeze any part", Color = Color3.fromRGB(120, 230, 255) },
-	Healer = { Desc = "Heal dummies and restore limbs", Color = Color3.fromRGB(110, 255, 130) },
-	Scanner = { Desc = "Scan a dummy's limb condition", Color = Color3.fromRGB(160, 140, 255) },
-	Mover = { Desc = "Move, lift and rotate any object", Color = Color3.fromRGB(255, 160, 90) },
-}
-
-return WeaponConfig
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">EventConfig</string><ProtectedString name="Source">local EventConfig = {}
-
-EventConfig.ORDER = { "Tornado", "MeteorRain", "Tsunami", "BlackHole", "GravityAnomaly", "SandStorm", "Earthquake", "CreatureInvasion" }
-
-EventConfig.EVENTS = {
-	Tornado = {
-		Name = "Tornado",
-		Icon = "🌪",
-		Duration = 45,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "A spinning vortex that sucks in everything nearby",
-		Color = Color3.fromRGB(160, 160, 180),
-	},
-	MeteorRain = {
-		Name = "Meteor Rain",
-		Icon = "☄️",
-		Duration = 40,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "Flaming meteors crash down and explode",
-		Color = Color3.fromRGB(255, 120, 60),
-	},
-	Tsunami = {
-		Name = "Tsunami",
-		Icon = "🌊",
-		Duration = 50,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "A giant wall of water sweeps across the map",
-		Color = Color3.fromRGB(60, 160, 255),
-	},
-	BlackHole = {
-		Name = "Black Hole",
-		Icon = "🕳",
-		Duration = 35,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "Consumes nearby objects. Escape the pull!",
-		Color = Color3.fromRGB(60, 40, 90),
-	},
-	GravityAnomaly = {
-		Name = "Gravity Anomaly",
-		Icon = "🌙",
-		Duration = 45,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "Gravity drops. Everything floats.",
-		Color = Color3.fromRGB(120, 120, 255),
-	},
-	SandStorm = {
-		Name = "Sand Storm",
-		Icon = "🏜",
-		Duration = 40,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "Blinding wind pushes everything sideways",
-		Color = Color3.fromRGB(210, 180, 120),
-	},
-	Earthquake = {
-		Name = "Earthquake",
-		Icon = "🌎",
-		Duration = 30,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 3,
-		Desc = "The ground shakes and objects tumble",
-		Color = Color3.fromRGB(150, 100, 70),
-	},
-	CreatureInvasion = {
-		Name = "Creature Invasion",
-		Icon = "👹",
-		Duration = 60,
-		MinIntensity = 1,
-		MaxIntensity = 5,
-		DefaultIntensity = 2,
-		Desc = "Hostile creatures storm the map",
-		Color = Color3.fromRGB(200, 60, 60),
-	},
-}
-
-return EventConfig
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX4"><Properties><string name="Name">NPCConfig</string><ProtectedString name="Source">local NPCConfig = {}
-
-NPCConfig.ORDER = { "Classic", "Smart", "Robot", "Zombie", "Giant", "Tiny" }
-
-NPCConfig.TYPES = {
-	Classic = {
-		Name = "Classic Dummy",
-		Icon = "🧍",
-		Scale = 1,
-		WalkSpeed = 0,
-		Brain = "None",
-		Health = 100,
-		BodyColor = Color3.fromRGB(235, 200, 160),
-		ShirtColor = Color3.fromRGB(120, 170, 255),
-		Chat = {},
-		Desc = "A plain physical dummy",
-	},
-	Smart = {
-		Name = "Smart Dummy",
-		Icon = "🧑‍🎓",
-		Scale = 1,
-		WalkSpeed = 12,
-		Brain = "Smart",
-		Health = 100,
-		BodyColor = Color3.fromRGB(235, 200, 160),
-		ShirtColor = Color3.fromRGB(90, 220, 120),
-		Chat = {
-			"Whoa, watch it!",
-			"I felt that...",
-			"Is it safe here?",
-			"Nice weather for science!",
-			"Please stop throwing me!",
-			"Run! Something's coming!",
-		},
-		Desc = "Notices danger, runs away, talks",
-	},
-	Robot = {
-		Name = "Robot",
-		Icon = "🤖",
-		Scale = 1.05,
-		WalkSpeed = 10,
-		Brain = "Patrol",
-		Health = 150,
-		BodyColor = Color3.fromRGB(170, 175, 190),
-		ShirtColor = Color3.fromRGB(80, 90, 110),
-		HeadColor = Color3.fromRGB(120, 210, 255),
-		Metal = true,
-		Chat = { "SCANNING...", "TARGET ACQUIRED", "SYSTEMS NOMINAL", "WHY DO YOU KEEP DOING THIS" },
-		Desc = "Tough metal unit on patrol",
-	},
-	Zombie = {
-		Name = "Zombie",
-		Icon = "🧟",
-		Scale = 1,
-		WalkSpeed = 9,
-		Brain = "Chase",
-		Health = 80,
-		BodyColor = Color3.fromRGB(140, 190, 120),
-		ShirtColor = Color3.fromRGB(70, 90, 60),
-		HeadColor = Color3.fromRGB(150, 200, 130),
-		Chat = { "Grrr...", "BRAINS...", "Hmmmm..." },
-		Desc = "Slowly chases players and dummies",
-	},
-	Giant = {
-		Name = "Giant Dummy",
-		Icon = "🦣",
-		Scale = 2.2,
-		WalkSpeed = 6,
-		Brain = "None",
-		Health = 400,
-		BodyColor = Color3.fromRGB(235, 200, 160),
-		ShirtColor = Color3.fromRGB(255, 120, 120),
-		Chat = {},
-		Desc = "Huge dummy, huge ragdoll",
-	},
-	Tiny = {
-		Name = "Tiny Dummy",
-		Icon = "🐜",
-		Scale = 0.45,
-		WalkSpeed = 14,
-		Brain = "Smart",
-		Health = 30,
-		BodyColor = Color3.fromRGB(235, 200, 160),
-		ShirtColor = Color3.fromRGB(255, 210, 90),
-		Chat = { "Smol but brave!", "Eep!", "Put me down!" },
-		Desc = "Small and flighty",
-	},
-}
-
-NPCConfig.CREATURE_ORDER = { "Shark", "Trex", "Dragon", "Lion", "RobotSpider" }
-
-NPCConfig.CREATURES = {
-	Shark = { Name = "Shark", Icon = "🦈", Health = 120, Damage = 20, Speed = 18, Color = Color3.fromRGB(90, 120, 150), BellyColor = Color3.fromRGB(220, 230, 240), Desc = "Lunges at anything nearby" },
-	Trex = { Name = "T-Rex", Icon = "🦖", Health = 400, Damage = 35, Speed = 14, Color = Color3.fromRGB(110, 150, 80), BellyColor = Color3.fromRGB(170, 200, 130), Desc = "Enormous predator" },
-	Dragon = { Name = "Dragon", Icon = "🐉", Health = 350, Damage = 30, Speed = 16, Color = Color3.fromRGB(150, 60, 200), BellyColor = Color3.fromRGB(220, 150, 255), Desc = "Breathes fire from range" },
-	Lion = { Name = "Lion", Icon = "🦁", Health = 150, Damage = 22, Speed = 20, Color = Color3.fromRGB(200, 160, 80), BellyColor = Color3.fromRGB(230, 210, 160), Desc = "Fast pouncer" },
-	RobotSpider = { Name = "Robot Spider", Icon = "🕷", Health = 200, Damage = 18, Speed = 22, Color = Color3.fromRGB(60, 60, 75), BellyColor = Color3.fromRGB(120, 210, 255), Desc = "Skittering machine" },
-}
-
-NPCConfig.CHAT_COOLDOWN = 6
-NPCConfig.BRAIN_TICK = 0.25
-
-return NPCConfig
-</ProtectedString></Properties></Item></Item><Item class="Folder" referent="RBX10"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX6"><Properties><string name="Name">Net</string><ProtectedString name="Source">local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
-
-local Net = {}
-
-local REQUEST_EVENTS = {
-	"SpawnDummy", "SpawnCreature", "SpawnProp", "SpawnVehicle", "DeleteObject",
-	"EquipWeapon", "EquipTool",
-	"FireWeapon", "MeleeSwing",
-	"ToolAction", "GrabUpdate",
-	"EventControl", "SelectMap",
-	"UpdateSetting", "PhysicsControl",
-	"MedicalAction", "NPCAction", "VehicleAction", "PermissionControl",
-}
-
-local BROADCAST_EVENTS = {
-	"DamageFX", "WeaponFX", "ToolFX", "EventState", "MapChanged",
-	"Notify", "DummyUpdate", "VehicleFX", "ObjectUpdate", "PermissionState",
-}
-
-local FUNCTIONS = {
-	"ScanDummy",
-}
-
-local folder
-
-local function ensureFolder()
-	if folder then return folder end
-	folder = ReplicatedStorage:FindFirstChild("Remotes")
-	if not folder then
-		folder = Instance.new("Folder")
-		folder.Name = "Remotes"
-		folder.Parent = ReplicatedStorage
-	end
-	return folder
-end
-
-function Net.event(name)
-	local f = ensureFolder()
-	local remote = f:FindFirstChild(name)
-	if not remote then
-		if RunService:IsServer() then
-			remote = Instance.new("RemoteEvent")
-			remote.Name = name
-			remote.Parent = f
-		else
-			remote = f:WaitForChild(name, 15)
-		end
-	end
-	return remote
-end
-
-function Net.func(name)
-	local f = ensureFolder()
-	local remote = f:FindFirstChild(name)
-	if not remote then
-		if RunService:IsServer() then
-			remote = Instance.new("RemoteFunction")
-			remote.Name = name
-			remote.Parent = f
-		else
-			remote = f:WaitForChild(name, 15)
-		end
-	end
-	return remote
-end
-
-function Net.initServer()
-	for _, name in ipairs(REQUEST_EVENTS) do Net.event(name) end
-	for _, name in ipairs(BROADCAST_EVENTS) do Net.event(name) end
-	for _, name in ipairs(FUNCTIONS) do Net.func(name) end
-end
-
-Net.REQUEST_EVENTS = REQUEST_EVENTS
-Net.BROADCAST_EVENTS = BROADCAST_EVENTS
-
-return Net
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX7"><Properties><string name="Name">Util</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
-local GameConfig = require(game:GetService("ReplicatedStorage").Config.GameConfig)
-
-local Util = {}
-
-function Util.playSound(parent, soundId, volume, pitch, lifetime)
-	if not parent or not parent.Parent then return nil end
-	local sound = Instance.new("Sound")
-	sound.SoundId = soundId or GameConfig.SOUNDS.impact
-	sound.Volume = volume or 0.6
-	sound.PlaybackSpeed = pitch or 1
-	sound.RollOffMaxDistance = 180
-	sound.Parent = parent
-	sound:Play()
-	Debris:AddItem(sound, lifetime or 4)
-	return sound
-end
-
-function Util.burst(parent, color, size, count, lifetime, speed)
-	local att = parent:FindFirstChildOfClass("Attachment")
-	if not att then
-		att = Instance.new("Attachment")
-		att.Parent = parent
-		Debris:AddItem(att, 1)
-	end
-	local p = Instance.new("ParticleEmitter")
-	p.Color = ColorSequence.new(color)
-	p.Size = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, size),
-		NumberSequenceKeypoint.new(1, size * 0.2),
-	})
-	p.Lifetime = NumberRange.new(lifetime * 0.5, lifetime)
-	p.Rate = 0
-	p.Speed = NumberRange.new(speed * 0.4, speed)
-	p.SpreadAngle = Vector2.new(180, 180)
-	p.Drag = 3
-	p.Acceleration = Vector3.new(0, -40, 0)
-	p.Parent = att
-	p:Emit(count)
-	Debris:AddItem(p, 2)
-end
-
-function Util.impactFlash(part, color)
-	local size = math.clamp(part.Size.Magnitude * 0.35, 0.6, 3)
-	local flash = Instance.new("Part")
-	flash.Shape = Enum.PartType.Ball
-	flash.Size = Vector3.new(size, size, size)
-	flash.Color = color
-	flash.Material = Enum.Material.Neon
-	flash.Anchored = true
-	flash.CanCollide = false
-	flash.CanQuery = false
-	flash.CanTouch = false
-	flash.Transparency = 0.2
-	flash.CFrame = part.CFrame
-	flash.Parent = workspace
-	Debris:AddItem(flash, 0.12)
-	return flash
-end
-
-function Util.cleanAnchorPart(props, size, cframe)
-	local part = Instance.new("Part")
-	part.Size = size
-	part.CFrame = cframe
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	for key, value in pairs(props or {}) do
-		part[key] = value
-	end
-	return part
-end
-
-function Util.isDummyModel(model)
-	return model and model:IsA("Model") and model:FindFirstChildOfClass("Humanoid") ~= nil
-		and model:GetAttribute("IsDummy") == true
-end
-
-function Util.findDummy(ancestor)
-	local current = ancestor
-	while current and current ~= workspace do
-		if Util.isDummyModel(current) then return current end
-		current = current.Parent
-	end
-	return nil
-end
-
-function Util.getLimbName(part)
-	return part and part:GetAttribute("LimbName")
-end
-
-function Util.shallowClone(t)
-	local out = {}
-	for k, v in pairs(t) do out[k] = v end
-	return out
-end
-
-function Util.round(n, step)
-	step = step or 1
-	return math.floor(n / step + 0.5) * step
-end
-
-function Util.teleportCharacter(character, cframe)
-	local hrp = character and character:FindFirstChild("HumanoidRootPart")
-	if hrp then
-		hrp.AssemblyLinearVelocity = Vector3.zero
-		hrp.AssemblyAngularVelocity = Vector3.zero
-		character:PivotTo(cframe)
-	end
-end
-
-return Util
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX8"><Properties><string name="Name">RagdollUtil</string><ProtectedString name="Source">local PhysicsService = game:GetService("PhysicsService")
-
-local RagdollUtil = {}
-
-local GROUP_DUMMY = "RagdollDummies"
-local groupsReady = false
-
-local function ensureGroups()
-	if groupsReady then return end
-	local ok = pcall(function()
-		PhysicsService:RegisterCollisionGroup(GROUP_DUMMY)
-	end)
-	if not ok then
-		pcall(function()
-			PhysicsService:CollisionGroupSetCollidable(GROUP_DUMMY, GROUP_DUMMY, false)
-		end)
-	end
-	groupsReady = true
-end
-
-function RagdollUtil.applyDummyCollision(model)
-	ensureGroups()
-	for _, part in ipairs(model:GetDescendants()) do
-		if part:IsA("BasePart") then
-			pcall(function() part.CollisionGroup = GROUP_DUMMY end)
-		end
-	end
-end
-
-local function makeSocketAt(motor)
-	local a0 = Instance.new("Attachment")
-	a0.Name = "RagdollA0"
-	a0.CFrame = motor.C0
-	a0.Parent = motor.Part0
-	local a1 = Instance.new("Attachment")
-	a1.Name = "RagdollA1"
-	a1.CFrame = motor.C1
-	a1.Parent = motor.Part1
-	local socket = Instance.new("BallSocketConstraint")
-	socket.Name = "RagdollSocket_" .. motor.Name
-	socket.Attachment0 = a0
-	socket.Attachment1 = a1
-	socket.LimitsEnabled = true
-	socket.TwistLimitsEnabled = true
-	socket.UpperAngle = 60
-	socket.TwistLowerAngle = -30
-	socket.TwistUpperAngle = 30
-	socket.MaxFrictionTorque = 6
-	socket.Restitution = 0
-	socket.Parent = motor.Part0
-	return socket, a0, a1
-end
-
-local function relaxSocket(socket, motorName)
-	local loose = 90
-	if motorName:find("Elbow") or motorName:find("Knee") then
-		socket.UpperAngle = 100
-		socket.TwistLowerAngle = -10
-		socket.TwistUpperAngle = 10
-	else
-		socket.UpperAngle = loose
-	end
-end
-
-function RagdollUtil.ragdoll(model)
-	if not model then return end
-	if model:GetAttribute("Ragdolled") then return end
-	model:SetAttribute("Ragdolled", true)
-
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		humanoid.RequiresNeck = false
-		humanoid.BreakJointsOnDeath = false
-		humanoid.AutoRotate = false
-		humanoid.PlatformStand = true
-		pcall(function()
-			humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
-			humanoid:ChangeState(Enum.HumanoidStateType.Physics)
-		end)
-	end
-
-	local record = { sockets = {}, motors = {} }
-	for _, motor in ipairs(model:GetDescendants()) do
-		if motor:IsA("Motor6D") and motor.Part0 and motor.Part1 then
-			local socket, a0, a1 = makeSocketAt(motor)
-			relaxSocket(socket, motor.Name)
-			record.sockets[motor] = { socket = socket, a0 = a0, a1 = a1 }
-			motor.Enabled = false
-			record.motors[motor.Name] = motor
-		end
-	end
-
-	local hrp = model:FindFirstChild("HumanoidRootPart")
-	if hrp then
-		hrp.CanCollide = false
-	end
-	model:SetAttribute("_ragdollRecord", true)
-	return record
-end
-
-function RagdollUtil.unragdoll(model)
-	if not model then return end
-	if not model:GetAttribute("Ragdolled") then return end
-	model:SetAttribute("Ragdolled", false)
-
-	for _, desc in ipairs(model:GetDescendants()) do
-		if desc:IsA("Motor6D") then
-			desc.Enabled = true
-		elseif (desc.Name == "RagdollA0" or desc.Name == "RagdollA1") and desc:IsA("Attachment") then
-			desc:Destroy()
-		elseif desc:IsA("BallSocketConstraint") and desc.Name:sub(1, 14) == "RagdollSocket_" then
-			desc:Destroy()
-		end
-	end
-
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local hrp = model:FindFirstChild("HumanoidRootPart")
-	if hrp then
-		hrp.AssemblyLinearVelocity = Vector3.zero
-		hrp.AssemblyAngularVelocity = Vector3.zero
-		hrp.CanCollide = false
-	end
-	if humanoid and humanoid.Health &gt; 0 then
-		humanoid.PlatformStand = false
-		humanoid.AutoRotate = true
-		pcall(function()
-			humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
-			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
-		end)
-	end
-end
-
-function RagdollUtil.setLimbLimp(model, limbName, limp)
-	local motor = model:FindFirstChild(limp and ("Motor_" .. limbName) or limbName, true)
-	for _, desc in ipairs(model:GetDescendants()) do
-		if desc:IsA("Motor6D") and (desc.Part1 and desc.Part1.Name == limbName) then
-			if limp then
-				local socket, a0, a1 = makeSocketAt(desc)
-				socket.UpperAngle = 100
-				socket.TwistLowerAngle = -60
-				socket.TwistUpperAngle = 60
-				desc.Enabled = false
-			else
-				for _, sub in ipairs(desc.Part0:GetChildren()) do
-					if sub:IsA("BallSocketConstraint") and sub.Name == "RagdollSocket_" .. desc.Name then
-						sub:Destroy()
-					end
-				end
-				desc.Enabled = true
-			end
-		end
-	end
-end
-
-function RagdollUtil.detachLimb(model, limbName)
-	for _, desc in ipairs(model:GetDescendants()) do
-		if desc:IsA("Motor6D") and desc.Part1 and desc.Part1.Name == limbName then
-			for _, sub in ipairs(desc.Part0:GetChildren()) do
-				if sub:IsA("BallSocketConstraint") and sub.Name == "RagdollSocket_" .. desc.Name then
-					sub:Destroy()
-				end
-			end
-			for _, sub in ipairs(desc.Part1:GetChildren()) do
-				if sub:IsA("BallSocketConstraint") and sub.Name:sub(1, 14) == "RagdollSocket_" then
-					sub:Destroy()
-				end
-			end
-			desc:Destroy()
-			break
-		end
-	end
-	local limb = model:FindFirstChild(limbName, true)
-	if limb then
-		limb.CanCollide = true
-		model:SetAttribute("Detached_" .. limbName, true)
-	end
-end
-
-function RagdollUtil.reattachLimb(model, limbName, c0, c1, part0Name)
-	local limb = model:FindFirstChild(limbName, true)
-	local part0 = model:FindFirstChild(part0Name, true)
-	if not limb or not part0 then return false end
-	if not model:FindFirstChild("Motor_" .. limbName, true) then
-		local motor = Instance.new("Motor6D")
-		motor.Name = "Motor_" .. limbName
-		motor.Part0 = part0
-		motor.Part1 = limb
-		motor.C0 = c0
-		motor.C1 = c1
-		motor.Parent = part0
-	end
-	model:SetAttribute("Detached_" .. limbName, false)
-	return true
-end
-
-return RagdollUtil
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX9"><Properties><string name="Name">ModelBuilder</string><ProtectedString name="Source">local RagdollUtil = require(script.Parent.RagdollUtil)
+<roblox xmlns:xmime="http://schemas.microsoft.com/appx/2010/manifest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<External>null</External><External>nil</External>
+<Item class="Workspace" referent="RBX15">
+  <Properties><string name="Name">Workspace</string><bool name="StreamingEnabled">true</bool></Properties>
+  <Item class="SpawnLocation" referent="RBX16">
+    <Properties>
+      <string name="Name">SpawnLocation</string>
+      <CoordinateFrame name="CFrame"><X>0</X><Y>5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      <Vector3 name="size"><X>12</X><Y>1</Y><Z>12</Z></Vector3>
+      <bool name="Anchored">true</bool>
+      <bool name="Neutral">true</bool>
+      <Color3 name="Color3"><R>0.29</R><G>0.68</G><B>0.31</B></Color3>
+      <token name="Material">256</token>
+      <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+    </Properties>
+  </Item>
+</Item>
+<Item class="Lighting" referent="RBX17">
+  <Properties><string name="Name">Lighting</string>
+    <Color3 name="Ambient"><R>0.4</R><G>0.45</G><B>0.55</B></Color3>
+    <float name="Brightness">3</float>
+    <float name="ClockTime">14.5</float>
+    <float name="EnvironmentDiffuseScale">0.6</float>
+    <float name="EnvironmentSpecularScale">0.6</float>
+    <float name="ExposureCompensation">0.1</float>
+    <Color3 name="OutdoorAmbient"><R>0.5</R><G>0.55</G><B>0.65</B></Color3>
+    <token name="ShadowSoftness">1</token>
+  </Properties>
+</Item>
+<Item class="ReplicatedStorage" referent="RBX28"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX18"><Properties><string name="Name">Modules</string></Properties><Item class="Script" referent="RBX19"><Properties><string name="Name">ModelBuilder</string><ProtectedString name="Source">local RagdollUtil = require(script.Parent.RagdollUtil)
 local WeaponConfig = require(game:GetService("ReplicatedStorage").Config.WeaponConfig)
 local NPCConfig = require(game:GetService("ReplicatedStorage").Config.NPCConfig)
 
@@ -1202,7 +489,750 @@ function ModelBuilder.buildVehicleBase(kind, position)
 end
 
 return ModelBuilder
-</ProtectedString></Properties></Item></Item></Item><Item class="ServerScriptService" referent="RBX35"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX25"><Properties><string name="Name">MainServer</string><ProtectedString name="Source">local Players = game:GetService("Players")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX20"><Properties><string name="Name">Util</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+local GameConfig = require(game:GetService("ReplicatedStorage").Config.GameConfig)
+
+local Util = {}
+
+function Util.playSound(parent, soundId, volume, pitch, lifetime)
+	if not parent or not parent.Parent then return nil end
+	local sound = Instance.new("Sound")
+	sound.SoundId = soundId or GameConfig.SOUNDS.impact
+	sound.Volume = volume or 0.6
+	sound.PlaybackSpeed = pitch or 1
+	sound.RollOffMaxDistance = 180
+	sound.Parent = parent
+	sound:Play()
+	Debris:AddItem(sound, lifetime or 4)
+	return sound
+end
+
+function Util.burst(parent, color, size, count, lifetime, speed)
+	local att = parent:FindFirstChildOfClass("Attachment")
+	if not att then
+		att = Instance.new("Attachment")
+		att.Parent = parent
+		Debris:AddItem(att, 1)
+	end
+	local p = Instance.new("ParticleEmitter")
+	p.Color = ColorSequence.new(color)
+	p.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, size),
+		NumberSequenceKeypoint.new(1, size * 0.2),
+	})
+	p.Lifetime = NumberRange.new(lifetime * 0.5, lifetime)
+	p.Rate = 0
+	p.Speed = NumberRange.new(speed * 0.4, speed)
+	p.SpreadAngle = Vector2.new(180, 180)
+	p.Drag = 3
+	p.Acceleration = Vector3.new(0, -40, 0)
+	p.Parent = att
+	p:Emit(count)
+	Debris:AddItem(p, 2)
+end
+
+function Util.impactFlash(part, color)
+	local size = math.clamp(part.Size.Magnitude * 0.35, 0.6, 3)
+	local flash = Instance.new("Part")
+	flash.Shape = Enum.PartType.Ball
+	flash.Size = Vector3.new(size, size, size)
+	flash.Color = color
+	flash.Material = Enum.Material.Neon
+	flash.Anchored = true
+	flash.CanCollide = false
+	flash.CanQuery = false
+	flash.CanTouch = false
+	flash.Transparency = 0.2
+	flash.CFrame = part.CFrame
+	flash.Parent = workspace
+	Debris:AddItem(flash, 0.12)
+	return flash
+end
+
+function Util.cleanAnchorPart(props, size, cframe)
+	local part = Instance.new("Part")
+	part.Size = size
+	part.CFrame = cframe
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	for key, value in pairs(props or {}) do
+		part[key] = value
+	end
+	return part
+end
+
+function Util.isDummyModel(model)
+	return model and model:IsA("Model") and model:FindFirstChildOfClass("Humanoid") ~= nil
+		and model:GetAttribute("IsDummy") == true
+end
+
+function Util.findDummy(ancestor)
+	local current = ancestor
+	while current and current ~= workspace do
+		if Util.isDummyModel(current) then return current end
+		current = current.Parent
+	end
+	return nil
+end
+
+function Util.getLimbName(part)
+	return part and part:GetAttribute("LimbName")
+end
+
+function Util.shallowClone(t)
+	local out = {}
+	for k, v in pairs(t) do out[k] = v end
+	return out
+end
+
+function Util.round(n, step)
+	step = step or 1
+	return math.floor(n / step + 0.5) * step
+end
+
+function Util.teleportCharacter(character, cframe)
+	local hrp = character and character:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+		character:PivotTo(cframe)
+	end
+end
+
+return Util
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX21"><Properties><string name="Name">RagdollUtil</string><ProtectedString name="Source">local PhysicsService = game:GetService("PhysicsService")
+
+local RagdollUtil = {}
+
+local GROUP_DUMMY = "RagdollDummies"
+local groupsReady = false
+
+local function ensureGroups()
+	if groupsReady then return end
+	local ok = pcall(function()
+		PhysicsService:RegisterCollisionGroup(GROUP_DUMMY)
+	end)
+	if not ok then
+		pcall(function()
+			PhysicsService:CollisionGroupSetCollidable(GROUP_DUMMY, GROUP_DUMMY, false)
+		end)
+	end
+	groupsReady = true
+end
+
+function RagdollUtil.applyDummyCollision(model)
+	ensureGroups()
+	for _, part in ipairs(model:GetDescendants()) do
+		if part:IsA("BasePart") then
+			pcall(function() part.CollisionGroup = GROUP_DUMMY end)
+		end
+	end
+end
+
+local function makeSocketAt(motor)
+	local a0 = Instance.new("Attachment")
+	a0.Name = "RagdollA0"
+	a0.CFrame = motor.C0
+	a0.Parent = motor.Part0
+	local a1 = Instance.new("Attachment")
+	a1.Name = "RagdollA1"
+	a1.CFrame = motor.C1
+	a1.Parent = motor.Part1
+	local socket = Instance.new("BallSocketConstraint")
+	socket.Name = "RagdollSocket_" .. motor.Name
+	socket.Attachment0 = a0
+	socket.Attachment1 = a1
+	socket.LimitsEnabled = true
+	socket.TwistLimitsEnabled = true
+	socket.UpperAngle = 60
+	socket.TwistLowerAngle = -30
+	socket.TwistUpperAngle = 30
+	socket.MaxFrictionTorque = 6
+	socket.Restitution = 0
+	socket.Parent = motor.Part0
+	return socket, a0, a1
+end
+
+local function relaxSocket(socket, motorName)
+	local loose = 90
+	if motorName:find("Elbow") or motorName:find("Knee") then
+		socket.UpperAngle = 100
+		socket.TwistLowerAngle = -10
+		socket.TwistUpperAngle = 10
+	else
+		socket.UpperAngle = loose
+	end
+end
+
+function RagdollUtil.ragdoll(model)
+	if not model then return end
+	if model:GetAttribute("Ragdolled") then return end
+	model:SetAttribute("Ragdolled", true)
+
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.RequiresNeck = false
+		humanoid.BreakJointsOnDeath = false
+		humanoid.AutoRotate = false
+		humanoid.PlatformStand = true
+		pcall(function()
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+			humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+		end)
+	end
+
+	local record = { sockets = {}, motors = {} }
+	for _, motor in ipairs(model:GetDescendants()) do
+		if motor:IsA("Motor6D") and motor.Part0 and motor.Part1 then
+			local socket, a0, a1 = makeSocketAt(motor)
+			relaxSocket(socket, motor.Name)
+			record.sockets[motor] = { socket = socket, a0 = a0, a1 = a1 }
+			motor.Enabled = false
+			record.motors[motor.Name] = motor
+		end
+	end
+
+	local hrp = model:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		hrp.CanCollide = false
+	end
+	model:SetAttribute("_ragdollRecord", true)
+	return record
+end
+
+function RagdollUtil.unragdoll(model)
+	if not model then return end
+	if not model:GetAttribute("Ragdolled") then return end
+	model:SetAttribute("Ragdolled", false)
+
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("Motor6D") then
+			desc.Enabled = true
+		elseif (desc.Name == "RagdollA0" or desc.Name == "RagdollA1") and desc:IsA("Attachment") then
+			desc:Destroy()
+		elseif desc:IsA("BallSocketConstraint") and desc.Name:sub(1, 14) == "RagdollSocket_" then
+			desc:Destroy()
+		end
+	end
+
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	local hrp = model:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
+		hrp.CanCollide = false
+	end
+	if humanoid and humanoid.Health &gt; 0 then
+		humanoid.PlatformStand = false
+		humanoid.AutoRotate = true
+		pcall(function()
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+		end)
+	end
+end
+
+function RagdollUtil.setLimbLimp(model, limbName, limp)
+	local motor = model:FindFirstChild(limp and ("Motor_" .. limbName) or limbName, true)
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("Motor6D") and (desc.Part1 and desc.Part1.Name == limbName) then
+			if limp then
+				local socket, a0, a1 = makeSocketAt(desc)
+				socket.UpperAngle = 100
+				socket.TwistLowerAngle = -60
+				socket.TwistUpperAngle = 60
+				desc.Enabled = false
+			else
+				for _, sub in ipairs(desc.Part0:GetChildren()) do
+					if sub:IsA("BallSocketConstraint") and sub.Name == "RagdollSocket_" .. desc.Name then
+						sub:Destroy()
+					end
+				end
+				desc.Enabled = true
+			end
+		end
+	end
+end
+
+function RagdollUtil.detachLimb(model, limbName)
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("Motor6D") and desc.Part1 and desc.Part1.Name == limbName then
+			for _, sub in ipairs(desc.Part0:GetChildren()) do
+				if sub:IsA("BallSocketConstraint") and sub.Name == "RagdollSocket_" .. desc.Name then
+					sub:Destroy()
+				end
+			end
+			for _, sub in ipairs(desc.Part1:GetChildren()) do
+				if sub:IsA("BallSocketConstraint") and sub.Name:sub(1, 14) == "RagdollSocket_" then
+					sub:Destroy()
+				end
+			end
+			desc:Destroy()
+			break
+		end
+	end
+	local limb = model:FindFirstChild(limbName, true)
+	if limb then
+		limb.CanCollide = true
+		model:SetAttribute("Detached_" .. limbName, true)
+	end
+end
+
+function RagdollUtil.reattachLimb(model, limbName, c0, c1, part0Name)
+	local limb = model:FindFirstChild(limbName, true)
+	local part0 = model:FindFirstChild(part0Name, true)
+	if not limb or not part0 then return false end
+	if not model:FindFirstChild("Motor_" .. limbName, true) then
+		local motor = Instance.new("Motor6D")
+		motor.Name = "Motor_" .. limbName
+		motor.Part0 = part0
+		motor.Part1 = limb
+		motor.C0 = c0
+		motor.C1 = c1
+		motor.Parent = part0
+	end
+	model:SetAttribute("Detached_" .. limbName, false)
+	return true
+end
+
+return RagdollUtil
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX22"><Properties><string name="Name">Net</string><ProtectedString name="Source">local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Net = {}
+
+local REQUEST_EVENTS = {
+	"SpawnDummy", "SpawnCreature", "SpawnProp", "SpawnVehicle", "DeleteObject",
+	"EquipWeapon", "EquipTool",
+	"FireWeapon", "MeleeSwing",
+	"ToolAction", "GrabUpdate",
+	"EventControl", "SelectMap",
+	"UpdateSetting", "PhysicsControl",
+	"MedicalAction", "NPCAction", "VehicleAction", "PermissionControl",
+}
+
+local BROADCAST_EVENTS = {
+	"DamageFX", "WeaponFX", "ToolFX", "EventState", "MapChanged",
+	"Notify", "DummyUpdate", "VehicleFX", "ObjectUpdate", "PermissionState",
+}
+
+local FUNCTIONS = {
+	"ScanDummy",
+}
+
+local folder
+
+local function ensureFolder()
+	if folder then return folder end
+	folder = ReplicatedStorage:FindFirstChild("Remotes")
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "Remotes"
+		folder.Parent = ReplicatedStorage
+	end
+	return folder
+end
+
+function Net.event(name)
+	local f = ensureFolder()
+	local remote = f:FindFirstChild(name)
+	if not remote then
+		if RunService:IsServer() then
+			remote = Instance.new("RemoteEvent")
+			remote.Name = name
+			remote.Parent = f
+		else
+			remote = f:WaitForChild(name, 15)
+		end
+	end
+	return remote
+end
+
+function Net.func(name)
+	local f = ensureFolder()
+	local remote = f:FindFirstChild(name)
+	if not remote then
+		if RunService:IsServer() then
+			remote = Instance.new("RemoteFunction")
+			remote.Name = name
+			remote.Parent = f
+		else
+			remote = f:WaitForChild(name, 15)
+		end
+	end
+	return remote
+end
+
+function Net.initServer()
+	for _, name in ipairs(REQUEST_EVENTS) do Net.event(name) end
+	for _, name in ipairs(BROADCAST_EVENTS) do Net.event(name) end
+	for _, name in ipairs(FUNCTIONS) do Net.func(name) end
+end
+
+Net.REQUEST_EVENTS = REQUEST_EVENTS
+Net.BROADCAST_EVENTS = BROADCAST_EVENTS
+
+return Net
+</ProtectedString></Properties></Item></Item><Item class="Folder" referent="RBX23"><Properties><string name="Name">Config</string></Properties><Item class="Script" referent="RBX24"><Properties><string name="Name">GameConfig</string><ProtectedString name="Source">local GameConfig = {}
+
+GameConfig.GAME_NAME = "Ragdoll Physics Sandbox"
+
+GameConfig.MAX_RAGDOLLS = 14
+GameConfig.MAX_DEBRIS = 140
+GameConfig.DEBRIS_LIFETIME = 18
+GameConfig.MAX_OBJECTS_PER_PLAYER = 30
+GameConfig.MAX_NPCS = 24
+GameConfig.IMPACT_DAMAGE_THRESHOLD = 34
+GameConfig.IMPACT_DAMAGE_SCALE = 1.6
+GameConfig.RAGDOLL_ON_HEAVY_HIT = 55
+
+GameConfig.DEFAULT_MAP = "Sandbox"
+
+GameConfig.SOUNDS = {
+	ping = "rbxasset://sounds/electronicpingshort.wav",
+	impact = "rbxasset://sounds/impact_water.mp3",
+	swoosh = "rbxasset://sounds/swoosh.wav",
+	snap = "rbxasset://sounds/snap.mp3",
+	splat = "rbxasset://sounds/splat.wav",
+	boom = "rbxasset://sounds/bass.mp3",
+	ouch = "rbxasset://sounds/uuhhh.mp3",
+}
+
+GameConfig.PERMISSION_DEFAULTS = {
+	AllowSpawning = true,
+	AllowEvents = true,
+	AllowVehicles = true,
+	AllowObjectControl = true,
+}
+
+return GameConfig
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX25"><Properties><string name="Name">WeaponConfig</string><ProtectedString name="Source">local WeaponConfig = {}
+
+WeaponConfig.ORDER = { "Pistol", "Rifle", "SniperRifle", "LaserBlaster", "Railgun", "PlasmaCannon", "PlasmaSword", "Katana" }
+
+WeaponConfig.WEAPONS = {
+	Pistol = {
+		Class = "Gun",
+		Damage = 16,
+		HeadMult = 2,
+		Range = 300,
+		Cooldown = 0.35,
+		Auto = false,
+		Knockback = 18,
+		RagdollForce = 45,
+		BodyColor = Color3.fromRGB(90, 95, 105),
+		AccentColor = Color3.fromRGB(255, 170, 60),
+		BarrelOffset = CFrame.new(0, -0.15, -1.4),
+		Desc = "Compact semi-automatic sidearm",
+	},
+	Rifle = {
+		Class = "Gun",
+		Damage = 13,
+		HeadMult = 1.8,
+		Range = 500,
+		Cooldown = 0.13,
+		Auto = true,
+		Knockback = 12,
+		RagdollForce = 45,
+		BodyColor = Color3.fromRGB(60, 64, 72),
+		AccentColor = Color3.fromRGB(90, 200, 255),
+		BarrelOffset = CFrame.new(0, -0.1, -1.9),
+		Desc = "Fast full-auto rifle",
+	},
+	SniperRifle = {
+		Class = "Gun",
+		Damage = 55,
+		HeadMult = 2.5,
+		Range = 1200,
+		Cooldown = 1.4,
+		Auto = false,
+		Knockback = 55,
+		RagdollForce = 70,
+		BodyColor = Color3.fromRGB(45, 48, 56),
+		AccentColor = Color3.fromRGB(160, 255, 200),
+		BarrelOffset = CFrame.new(0, -0.1, -2.6),
+		Desc = "Long range, huge impact",
+	},
+	LaserBlaster = {
+		Class = "Gun",
+		Damage = 20,
+		HeadMult = 1.5,
+		Range = 400,
+		Cooldown = 0.22,
+		Auto = true,
+		Knockback = 20,
+		RagdollForce = 50,
+		BodyColor = Color3.fromRGB(35, 40, 60),
+		AccentColor = Color3.fromRGB(255, 80, 80),
+		BeamColor = Color3.fromRGB(255, 80, 80),
+		BarrelOffset = CFrame.new(0, -0.1, -1.6),
+		Desc = "Rapid red laser bolts",
+	},
+	Railgun = {
+		Class = "Gun",
+		Damage = 85,
+		HeadMult = 2,
+		Range = 2000,
+		Cooldown = 2.6,
+		Auto = false,
+		Knockback = 140,
+		RagdollForce = 120,
+		Pierce = true,
+		BodyColor = Color3.fromRGB(55, 55, 65),
+		AccentColor = Color3.fromRGB(120, 160, 255),
+		BeamColor = Color3.fromRGB(120, 160, 255),
+		BarrelOffset = CFrame.new(0, -0.12, -2.8),
+		Desc = "Pierces everything, launches dummies",
+	},
+	PlasmaCannon = {
+		Class = "Launcher",
+		Damage = 60,
+		HeadMult = 1,
+		Range = 800,
+		Cooldown = 2.2,
+		Auto = false,
+		Knockback = 30,
+		BlastRadius = 22,
+		ProjectileSpeed = 140,
+		BodyColor = Color3.fromRGB(70, 45, 100),
+		AccentColor = Color3.fromRGB(180, 100, 255),
+		BeamColor = Color3.fromRGB(180, 100, 255),
+		BarrelOffset = CFrame.new(0, -0.15, -2.2),
+		Desc = "Explosive plasma orbs",
+	},
+	PlasmaSword = {
+		Class = "Melee",
+		Damage = 34,
+		Range = 9,
+		Cooldown = 0.45,
+		Knockback = 45,
+		RagdollForce = 60,
+		BodyColor = Color3.fromRGB(30, 30, 40),
+		AccentColor = Color3.fromRGB(0, 255, 200),
+		BladeColor = Color3.fromRGB(0, 255, 200),
+		Desc = "Sizzling energy blade",
+	},
+	Katana = {
+		Class = "Melee",
+		Damage = 26,
+		Range = 8,
+		Cooldown = 0.4,
+		Knockback = 38,
+		RagdollForce = 55,
+		BodyColor = Color3.fromRGB(120, 90, 60),
+		AccentColor = Color3.fromRGB(220, 220, 230),
+		BladeColor = Color3.fromRGB(220, 220, 230),
+		Desc = "Swift steel katana",
+	},
+}
+
+WeaponConfig.TOOL_ORDER = { "Grabber", "GravityGun", "MegaMagnet", "Hammer", "Freezer", "Healer", "Scanner", "Mover" }
+
+WeaponConfig.TOOLS = {
+	Grabber = { Desc = "Hold, rotate and throw dummies &amp; objects", Color = Color3.fromRGB(255, 200, 60) },
+	GravityGun = { Desc = "Grab objects and launch them at speed", Color = Color3.fromRGB(120, 200, 255) },
+	MegaMagnet = { Desc = "Toggle a magnetic field that pulls objects", Color = Color3.fromRGB(255, 90, 160) },
+	Hammer = { Desc = "Massive knockback smash", Color = Color3.fromRGB(200, 120, 70) },
+	Freezer = { Desc = "Freeze or unfreeze any part", Color = Color3.fromRGB(120, 230, 255) },
+	Healer = { Desc = "Heal dummies and restore limbs", Color = Color3.fromRGB(110, 255, 130) },
+	Scanner = { Desc = "Scan a dummy's limb condition", Color = Color3.fromRGB(160, 140, 255) },
+	Mover = { Desc = "Move, lift and rotate any object", Color = Color3.fromRGB(255, 160, 90) },
+}
+
+return WeaponConfig
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX26"><Properties><string name="Name">EventConfig</string><ProtectedString name="Source">local EventConfig = {}
+
+EventConfig.ORDER = { "Tornado", "MeteorRain", "Tsunami", "BlackHole", "GravityAnomaly", "SandStorm", "Earthquake", "CreatureInvasion" }
+
+EventConfig.EVENTS = {
+	Tornado = {
+		Name = "Tornado",
+		Icon = "🌪",
+		Duration = 45,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "A spinning vortex that sucks in everything nearby",
+		Color = Color3.fromRGB(160, 160, 180),
+	},
+	MeteorRain = {
+		Name = "Meteor Rain",
+		Icon = "☄️",
+		Duration = 40,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Flaming meteors crash down and explode",
+		Color = Color3.fromRGB(255, 120, 60),
+	},
+	Tsunami = {
+		Name = "Tsunami",
+		Icon = "🌊",
+		Duration = 50,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "A giant wall of water sweeps across the map",
+		Color = Color3.fromRGB(60, 160, 255),
+	},
+	BlackHole = {
+		Name = "Black Hole",
+		Icon = "🕳",
+		Duration = 35,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Consumes nearby objects. Escape the pull!",
+		Color = Color3.fromRGB(60, 40, 90),
+	},
+	GravityAnomaly = {
+		Name = "Gravity Anomaly",
+		Icon = "🌙",
+		Duration = 45,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Gravity drops. Everything floats.",
+		Color = Color3.fromRGB(120, 120, 255),
+	},
+	SandStorm = {
+		Name = "Sand Storm",
+		Icon = "🏜",
+		Duration = 40,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "Blinding wind pushes everything sideways",
+		Color = Color3.fromRGB(210, 180, 120),
+	},
+	Earthquake = {
+		Name = "Earthquake",
+		Icon = "🌎",
+		Duration = 30,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 3,
+		Desc = "The ground shakes and objects tumble",
+		Color = Color3.fromRGB(150, 100, 70),
+	},
+	CreatureInvasion = {
+		Name = "Creature Invasion",
+		Icon = "👹",
+		Duration = 60,
+		MinIntensity = 1,
+		MaxIntensity = 5,
+		DefaultIntensity = 2,
+		Desc = "Hostile creatures storm the map",
+		Color = Color3.fromRGB(200, 60, 60),
+	},
+}
+
+return EventConfig
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX27"><Properties><string name="Name">NPCConfig</string><ProtectedString name="Source">local NPCConfig = {}
+
+NPCConfig.ORDER = { "Classic", "Smart", "Robot", "Zombie", "Giant", "Tiny" }
+
+NPCConfig.TYPES = {
+	Classic = {
+		Name = "Classic Dummy",
+		Icon = "🧍",
+		Scale = 1,
+		WalkSpeed = 0,
+		Brain = "None",
+		Health = 100,
+		BodyColor = Color3.fromRGB(235, 200, 160),
+		ShirtColor = Color3.fromRGB(120, 170, 255),
+		Chat = {},
+		Desc = "A plain physical dummy",
+	},
+	Smart = {
+		Name = "Smart Dummy",
+		Icon = "🧑‍🎓",
+		Scale = 1,
+		WalkSpeed = 12,
+		Brain = "Smart",
+		Health = 100,
+		BodyColor = Color3.fromRGB(235, 200, 160),
+		ShirtColor = Color3.fromRGB(90, 220, 120),
+		Chat = {
+			"Whoa, watch it!",
+			"I felt that...",
+			"Is it safe here?",
+			"Nice weather for science!",
+			"Please stop throwing me!",
+			"Run! Something's coming!",
+		},
+		Desc = "Notices danger, runs away, talks",
+	},
+	Robot = {
+		Name = "Robot",
+		Icon = "🤖",
+		Scale = 1.05,
+		WalkSpeed = 10,
+		Brain = "Patrol",
+		Health = 150,
+		BodyColor = Color3.fromRGB(170, 175, 190),
+		ShirtColor = Color3.fromRGB(80, 90, 110),
+		HeadColor = Color3.fromRGB(120, 210, 255),
+		Metal = true,
+		Chat = { "SCANNING...", "TARGET ACQUIRED", "SYSTEMS NOMINAL", "WHY DO YOU KEEP DOING THIS" },
+		Desc = "Tough metal unit on patrol",
+	},
+	Zombie = {
+		Name = "Zombie",
+		Icon = "🧟",
+		Scale = 1,
+		WalkSpeed = 9,
+		Brain = "Chase",
+		Health = 80,
+		BodyColor = Color3.fromRGB(140, 190, 120),
+		ShirtColor = Color3.fromRGB(70, 90, 60),
+		HeadColor = Color3.fromRGB(150, 200, 130),
+		Chat = { "Grrr...", "BRAINS...", "Hmmmm..." },
+		Desc = "Slowly chases players and dummies",
+	},
+	Giant = {
+		Name = "Giant Dummy",
+		Icon = "🦣",
+		Scale = 2.2,
+		WalkSpeed = 6,
+		Brain = "None",
+		Health = 400,
+		BodyColor = Color3.fromRGB(235, 200, 160),
+		ShirtColor = Color3.fromRGB(255, 120, 120),
+		Chat = {},
+		Desc = "Huge dummy, huge ragdoll",
+	},
+	Tiny = {
+		Name = "Tiny Dummy",
+		Icon = "🐜",
+		Scale = 0.45,
+		WalkSpeed = 14,
+		Brain = "Smart",
+		Health = 30,
+		BodyColor = Color3.fromRGB(235, 200, 160),
+		ShirtColor = Color3.fromRGB(255, 210, 90),
+		Chat = { "Smol but brave!", "Eep!", "Put me down!" },
+		Desc = "Small and flighty",
+	},
+}
+
+NPCConfig.CREATURE_ORDER = { "Shark", "Trex", "Dragon", "Lion", "RobotSpider" }
+
+NPCConfig.CREATURES = {
+	Shark = { Name = "Shark", Icon = "🦈", Health = 120, Damage = 20, Speed = 18, Color = Color3.fromRGB(90, 120, 150), BellyColor = Color3.fromRGB(220, 230, 240), Desc = "Lunges at anything nearby" },
+	Trex = { Name = "T-Rex", Icon = "🦖", Health = 400, Damage = 35, Speed = 14, Color = Color3.fromRGB(110, 150, 80), BellyColor = Color3.fromRGB(170, 200, 130), Desc = "Enormous predator" },
+	Dragon = { Name = "Dragon", Icon = "🐉", Health = 350, Damage = 30, Speed = 16, Color = Color3.fromRGB(150, 60, 200), BellyColor = Color3.fromRGB(220, 150, 255), Desc = "Breathes fire from range" },
+	Lion = { Name = "Lion", Icon = "🦁", Health = 150, Damage = 22, Speed = 20, Color = Color3.fromRGB(200, 160, 80), BellyColor = Color3.fromRGB(230, 210, 160), Desc = "Fast pouncer" },
+	RobotSpider = { Name = "Robot Spider", Icon = "🕷", Health = 200, Damage = 18, Speed = 22, Color = Color3.fromRGB(60, 60, 75), BellyColor = Color3.fromRGB(120, 210, 255), Desc = "Skittering machine" },
+}
+
+NPCConfig.CHAT_COOLDOWN = 6
+NPCConfig.BRAIN_TICK = 0.25
+
+return NPCConfig
+</ProtectedString></Properties></Item></Item></Item>
+<Item class="ServerScriptService" referent="RBX44"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX29"><Properties><string name="Name">MainServer.server</string><ProtectedString name="Source">local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -1229,7 +1259,9 @@ local SettingsService = require(script.Systems.SettingsService)
 
 Net.initServer()
 
-Lighting.Technology = Enum.Technology.Future
+pcall(function()
+	Lighting.Technology = Enum.Technology.Future
+end)
 Lighting.GlobalShadows = true
 Lighting.ClockTime = 14.5
 Lighting.Brightness = 3
@@ -1472,64 +1504,7 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 
 print("[MainServer] " .. GameConfig.GAME_NAME .. " loaded. Map: " .. MapSystem.getCurrentMap())
-</ProtectedString></Properties><Item class="Folder" referent="RBX24"><Properties><string name="Name">Systems</string></Properties><Item class="ModuleScript" referent="RBX11"><Properties><string name="Name">Security</string><ProtectedString name="Source">local Security = {}
-
-local buckets = {}
-
-function Security.checkRate(player, key, maxPerSecond)
-	local id = player.UserId .. "_" .. key
-	local now = os.clock()
-	local bucket = buckets[id]
-	if not bucket then
-		bucket = { tokens = math.max(1, maxPerSecond), last = now }
-		buckets[id] = bucket
-	end
-	bucket.tokens = math.min(maxPerSecond, bucket.tokens + (now - bucket.last) * maxPerSecond)
-	bucket.last = now
-	if bucket.tokens &lt; 1 then
-		return false
-	end
-	bucket.tokens = bucket.tokens - 1
-	return true
-end
-
-function Security.resetPlayer(player)
-	for key in pairs(buckets) do
-		if key:sub(1, #tostring(player.UserId) + 1) == tostring(player.UserId) .. "_" then
-			buckets[key] = nil
-		end
-	end
-end
-
-local function isFiniteVector(v)
-	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
-		and math.abs(v.X) &lt; 1e6 and math.abs(v.Y) &lt; 1e6 and math.abs(v.Z) &lt; 1e6
-end
-
-function Security.validPosition(pos, origin, maxDistance)
-	if not isFiniteVector(pos) then return false end
-	if origin then
-		if not isFiniteVector(origin) then return false end
-		if (pos - origin).Magnitude &gt; (maxDistance or 250) then return false end
-	end
-	return true
-end
-
-function Security.validString(s, maxLen)
-	return type(s) == "string" and #s &lt;= (maxLen or 64)
-end
-
-function Security.validNumber(n, min, max)
-	return type(n) == "number" and n == n and n &gt;= (min or -math.huge) and n &lt;= (max or math.huge)
-end
-
-function Security.isPrivateServerOwner(player)
-	local ok, ownerId = pcall(function() return game.PrivateServerOwnerId end)
-	return ok and ownerId == player.UserId
-end
-
-return Security
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX12"><Properties><string name="Name">MapSystem</string><ProtectedString name="Source">local ModelBuilder = require(game:GetService("ReplicatedStorage").Modules.ModelBuilder)
+</ProtectedString></Properties></Item><Item class="Folder" referent="RBX30"><Properties><string name="Name">Systems</string></Properties><Item class="Script" referent="RBX31"><Properties><string name="Name">MapSystem</string><ProtectedString name="Source">local ModelBuilder = require(game:GetService("ReplicatedStorage").Modules.ModelBuilder)
 
 local MapSystem = {}
 
@@ -1872,1253 +1847,7 @@ function MapSystem.getGroundPosition()
 end
 
 return MapSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX13"><Properties><string name="Name">RagdollSystem</string><ProtectedString name="Source">local GameConfig = require(game:GetService("ReplicatedStorage").Config.GameConfig)
-local RagdollUtil = require(game:GetService("ReplicatedStorage").Modules.RagdollUtil)
-
-local RagdollSystem = {}
-
-local ragdolledCount = 0
-
-local function onRagdollStart(model)
-	ragdolledCount = ragdolledCount + 1
-	model:SetAttribute("_wasAutoRotate", false)
-end
-
-function RagdollSystem.ragdoll(model, force)
-	if not model or not model.Parent then return false end
-	if model:GetAttribute("Ragdolled") then return false end
-	if not force and ragdolledCount &gt;= GameConfig.MAX_RAGDOLLS then
-		return false
-	end
-	if not model:FindFirstChildOfClass("Humanoid") then return false end
-	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("Motor6D") then
-			onRagdollStart(model)
-			break
-		end
-	end
-	RagdollUtil.ragdoll(model)
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		humanoid.WalkSpeed = 0
-	end
-	return true
-end
-
-function RagdollSystem.unragdoll(model)
-	if not model or not model.Parent then return false end
-	if not model:GetAttribute("Ragdolled") then return false end
-	if ragdolledCount &gt; 0 then
-		ragdolledCount = ragdolledCount - 1
-	end
-	RagdollUtil.unragdoll(model)
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local baseSpeed = model:GetAttribute("BaseWalkSpeed")
-	if humanoid and baseSpeed then
-		humanoid.WalkSpeed = baseSpeed
-	end
-	return true
-end
-
-function RagdollSystem.toggle(model)
-	if model:GetAttribute("Ragdolled") then
-		return RagdollSystem.unragdoll(model)
-	end
-	return RagdollSystem.ragdoll(model)
-end
-
-function RagdollSystem.count()
-	return ragdolledCount
-end
-
-function RagdollSystem.applyKnockback(model, direction, force)
-	local hrp = model and model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Torso") or model.PrimaryPart
-	if not hrp then return end
-	hrp.AssemblyLinearVelocity = hrp.AssemblyLinearVelocity + direction.Unit * force + Vector3.new(0, force * 0.35, 0)
-end
-
-return RagdollSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX14"><Properties><string name="Name">DamageSystem</string><ProtectedString name="Source">local RunService = game:GetService("RunService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local RagdollUtil = require(ReplicatedStorage.Modules.RagdollUtil)
-local RagdollSystem = require(script.Parent.RagdollSystem)
-local Security = require(script.Parent.Security)
-
-local DamageSystem = {}
-
-local registered = {}
-local tracked = {}
-local heartbeatConn
-local detachLimbs = true
-
-local LIMB_MULT = {
-	Head = 2,
-	UpperTorso = 1, LowerTorso = 1,
-	UpperArm = 0.6, LowerArm = 0.6, Hand = 0.4,
-	UpperLeg = 0.7, LowerLeg = 0.7, Foot = 0.3,
-}
-
-local LIMB_PARENT = {
-	Head = "UpperTorso",
-	LeftUpperArm = "UpperTorso", LeftLowerArm = "LeftUpperArm", LeftHand = "LeftLowerArm",
-	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
-	LeftUpperLeg = "LowerTorso", LeftLowerLeg = "LeftUpperLeg", LeftFoot = "LeftLowerLeg",
-	RightUpperLeg = "LowerTorso", RightLowerLeg = "RightUpperLeg", RightFoot = "RightLowerLeg",
-}
-
-local function getLimbTable(model)
-	local limbs = model:FindFirstChild("LimbHealth")
-	if not limbs then
-		limbs = Instance.new("Folder")
-		limbs.Name = "LimbHealth"
-		limbs.Parent = model
-	end
-	return limbs
-end
-
-local function initLimb(model, limbName)
-	local limbs = getLimbTable(model)
-	local value = limbs:FindFirstChild(limbName)
-	if not value then
-		value = Instance.new("NumberValue")
-		value.Name = limbName
-		value.Value = model:GetAttribute("MaxLimbHealth") or 60
-		value.Parent = limbs
-	end
-	return value
-end
-
-function DamageSystem.register(model)
-	if not model or registered[model] then return end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if not humanoid then return end
-	registered[model] = true
-	humanoid.BreakJointsOnDeath = false
-	humanoid.RequiresNeck = false
-	model:SetAttribute("BaseWalkSpeed", humanoid.WalkSpeed)
-	if not model.PrimaryPart then
-		model.PrimaryPart = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChildOfClass("Model") and model:FindFirstChildWhichIsA("BasePart")
-	end
-
-	humanoid.Died:Connect(function()
-		model:SetAttribute("DeathTime", os.clock())
-		RagdollSystem.ragdoll(model, true)
-		Util.playSound(model.PrimaryPart, GameConfig.SOUNDS.ouch, 0.8, 0.8 + math.random() * 0.4)
-		tracked[model] = nil
-		task.delay(25, function()
-			if model.Parent and model:GetAttribute("IsDummy") and model:FindFirstChildOfClass("Humanoid").Health &lt;= 0 then
-				DamageSystem.unregister(model)
-				model:Destroy()
-			end
-		end)
-	end)
-
-	if model:GetAttribute("IsDummy") and model.PrimaryPart then
-		pcall(function() model.PrimaryPart:SetNetworkOwner(nil) end)
-		tracked[model] = { lastVel = Vector3.zero, cooldown = 0 }
-	end
-end
-
-function DamageSystem.unregister(model)
-	registered[model] = nil
-	tracked[model] = nil
-end
-
-function DamageSystem.setDetachLimbs(enabled)
-	detachLimbs = enabled and true or false
-end
-
-local function findLimbPart(model, part)
-	local current = part
-	while current and current ~= workspace do
-		if current:IsA("BasePart") and current:GetAttribute("LimbName") then
-			return current
-		end
-		current = current.Parent
-	end
-	if model and model:FindFirstChild("Humanoid") then
-		if part and (part.Name == "Head" or part.Name == "Torso" or part.Name:find("Torso") or part.Name:find("Arm") or part.Name:find("Leg")) then
-			return part
-		end
-	end
-	return nil
-end
-
-local function recomputeWalkSpeed(model)
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local base = model:GetAttribute("BaseWalkSpeed") or 0
-	if base &lt;= 0 then return end
-	local legs = { "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" }
-	local total, damaged = 0, 0
-	local limbs = model:FindFirstChild("LimbHealth")
-	for _, legName in ipairs(legs) do
-		total = total + 1
-		local value = limbs and limbs:FindFirstChild(legName)
-		local max = model:GetAttribute("MaxLimbHealth") or 60
-		if model:GetAttribute("Detached_" .. legName) or (value and value.Value &lt; max * 0.25) then
-			damaged = damaged + 1
-		end
-	end
-	local factor = 1 - (damaged / total) * 0.55
-	humanoid.WalkSpeed = base * factor
-	model:SetAttribute("Limping", damaged &gt; 0)
-end
-
-function DamageSystem.applyDamage(model, hitPart, amount, sourcePos, opts)
-	if not model or not model.Parent then return end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if not humanoid or humanoid.Health &lt;= 0 then return end
-	amount = math.max(0, amount)
-	if amount &lt;= 0 then return end
-	opts = opts or {}
-
-	local limbPart = findLimbPart(model, hitPart)
-	local limbName = limbPart and (limbPart:GetAttribute("LimbName") or limbPart.Name) or nil
-	local mult = (limbName and LIMB_MULT[limbName]) or 1
-	if limbName == "Head" and opts.headMult then
-		mult = opts.headMult
-	end
-
-	if limbName then
-		local value = initLimb(model, limbName)
-		value.Value = math.max(0, value.Value - amount * 0.8)
-		if detachLimbs and value.Value &lt;= 0 and LIMB_PARENT[limbName] and not model:GetAttribute("Detached_" .. limbName) then
-			RagdollUtil.detachLimb(model, limbName)
-			model:SetAttribute("Detached_" .. limbName, true)
-			Util.playSound(limbPart, GameConfig.SOUNDS.snap, 0.7, 0.9)
-			DamageSystem.broadcastFX(model, limbPart, amount * 1.4, "detach")
-			RagdollSystem.ragdoll(model, true)
-		elseif value.Value &lt; (model:GetAttribute("MaxLimbHealth") or 60) * 0.25 and not model:GetAttribute("Ragdolled") then
-			recomputeWalkSpeed(model)
-		end
-	end
-
-	humanoid:TakeDamage(amount * (opts.totalMult or 1))
-
-	local knockback = opts.knockback or 0
-	if knockback &gt; 0 and sourcePos then
-		local dir = (model:GetPivot().Position - sourcePos)
-		if dir.Magnitude &lt; 0.1 then dir = Vector3.new(0, 0, -1) end
-		if not model:GetAttribute("Ragdolled") and (knockback &gt;= (opts.ragdollForce or math.huge) or humanoid.Health - amount &lt;= 0) then
-			RagdollSystem.ragdoll(model, true)
-		end
-		RagdollSystem.applyKnockback(model, dir, knockback * (model:GetAttribute("IsDummy") and 1 or 0.5))
-	end
-
-	if opts.tracker then tracked[model] = nil end
-
-	DamageSystem.broadcastFX(model, limbPart, amount, limbName == "Head" and "head" or "hit")
-
-	if tracked[model] then
-		tracked[model].cooldown = 0.2
-	end
-end
-
-function DamageSystem.heal(model, amount, includeLimbs)
-	if not model or not model.Parent then return end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if not humanoid then return end
-	if humanoid.Health &lt;= 0 then
-		if model:GetAttribute("DeathTime") and os.clock() - model:GetAttribute("DeathTime") &lt; 30 then
-			humanoid.Health = humanoid.MaxHealth * 0.5
-			RagdollSystem.unragdoll(model)
-		end
-		return
-	end
-	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + amount)
-	if includeLimbs then
-		local limbs = model:FindFirstChild("LimbHealth")
-		local max = model:GetAttribute("MaxLimbHealth") or 60
-		if limbs then
-			for _, value in ipairs(limbs:GetChildren()) do
-				if not model:GetAttribute("Detached_" .. value.Name) then
-					value.Value = math.min(max, value.Value + amount * 0.8)
-				end
-			end
-		end
-	end
-	DamageSystem.broadcastFX(model, model.PrimaryPart, -amount, "heal")
-	recomputeWalkSpeed(model)
-end
-
-function DamageSystem.reattachLimb(model, limbName)
-	if not model or not limbName then return false end
-	if not model:GetAttribute("Detached_" .. limbName) then return false end
-	local parentName = LIMB_PARENT[limbName]
-	local c0 = model:GetAttribute("MotorC0_" .. limbName)
-	local c1 = model:GetAttribute("MotorC1_" .. limbName)
-	if not c0 then
-		c0 = CFrame.new()
-		c1 = CFrame.new()
-	end
-	local ok = RagdollUtil.reattachLimb(model, limbName, c0, c1, parentName)
-	if ok then
-		model:SetAttribute("Detached_" .. limbName, false)
-		local limbs = getLimbTable(model)
-		local value = limbs:FindFirstChild(limbName)
-		if value then value.Value = (model:GetAttribute("MaxLimbHealth") or 60) * 0.5 end
-		recomputeWalkSpeed(model)
-		RagdollSystem.ragdoll(model, true)
-		task.delay(0.5, function() RagdollSystem.unragdoll(model) end)
-	end
-	return ok
-end
-
-function DamageSystem.broadcastFX(model, part, amount, kind)
-	local pos = part and part.Position or (model and model:GetPivot().Position)
-	if not pos then return end
-	Net.event("DamageFX"):FireAllClients({
-		model = model,
-		part = part,
-		position = pos,
-		amount = amount,
-		kind = kind or "hit",
-	})
-end
-
-function DamageSystem.explode(position, radius, damage, sourcePlayer)
-	for _, model in ipairs(workspace:GetDescendants()) do
-		if registered[model] and model.PrimaryPart then
-			local dist = (model.PrimaryPart.Position - position).Magnitude
-			if dist &lt; radius then
-				local falloff = 1 - dist / radius
-				DamageSystem.applyDamage(model, model.PrimaryPart, damage * falloff, position, {
-					knockback = 60 * falloff,
-					ragdollForce = 40,
-					tracker = false,
-				})
-			end
-		end
-	end
-end
-
-local function impactTick(dt)
-	for model, state in pairs(tracked) do
-		if not model.Parent then
-			tracked[model] = nil
-		else
-			local root = model.PrimaryPart
-			if root then
-				local vel = root.AssemblyLinearVelocity
-				local delta = (vel - state.lastVel).Magnitude
-				state.lastVel = vel
-				if state.cooldown &gt; 0 then
-					state.cooldown = state.cooldown - dt
-				elseif delta &gt; GameConfig.IMPACT_DAMAGE_THRESHOLD then
-					local amount = (delta - GameConfig.IMPACT_DAMAGE_THRESHOLD) * GameConfig.IMPACT_DAMAGE_SCALE
-					DamageSystem.applyDamage(model, root, math.min(amount, 60), nil, { knockback = 0 })
-					Util.playSound(root, GameConfig.SOUNDS.impact, 0.6, 0.8 + math.random() * 0.4)
-					state.cooldown = 0.35
-				end
-			end
-		end
-	end
-end
-
-function DamageSystem.start()
-	heartbeatConn = RunService.Heartbeat:Connect(function(dt)
-		impactTick(dt)
-	end)
-end
-
-function DamageSystem.getLimbData(model)
-	local out = {}
-	if not model then return out end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	out.Health = humanoid and humanoid.Health or 0
-	out.MaxHealth = humanoid and humanoid.MaxHealth or 100
-	out.Ragdolled = model:GetAttribute("Ragdolled") or false
-	out.Limbs = {}
-	local max = model:GetAttribute("MaxLimbHealth") or 60
-	for limbName, mult in pairs(LIMB_MULT) do
-		local value = getLimbTable(model):FindFirstChild(limbName)
-		local detached = model:GetAttribute("Detached_" .. limbName) == true
-		out.Limbs[limbName] = {
-			health = value and value.Value or max,
-			max = max,
-			detached = detached,
-			mult = mult,
-		}
-	end
-	return out
-end
-
-function DamageSystem.isRegistered(model)
-	return registered[model] == true
-end
-
-return DamageSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX15"><Properties><string name="Name">DestructionSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-
-local DestructionSystem = {}
-
-local debrisCount = 0
-local debrisFolder
-
-local CHUNK_COLORS = {
-	GlassPane = { Color3.fromRGB(180, 220, 240) },
-	TowerBlock = { Color3.fromRGB(210, 150, 100), Color3.fromRGB(230, 170, 120) },
-	Wall = { Color3.fromRGB(170, 90, 70), Color3.fromRGB(140, 70, 55) },
-	Crate = { Color3.fromRGB(170, 130, 80) },
-	Barrel = { Color3.fromRGB(200, 60, 50) },
-	Boulder = { Color3.fromRGB(130, 130, 135) },
-}
-
-local function spawnChunk(sourcePart, hitPos)
-	if debrisCount &gt;= GameConfig.MAX_DEBRIS then return end
-	debrisCount = debrisCount + 1
-	local kind = sourcePart:GetAttribute("PropKind") or "Generic"
-	local colors = CHUNK_COLORS[kind] or { sourcePart.Color }
-	local size = sourcePart.Size / 3
-	local chunk = Instance.new("Part")
-	chunk.Size = Vector3.new(
-		math.max(0.4, size.X * (0.5 + math.random() * 0.7)),
-		math.max(0.4, size.Y * (0.5 + math.random() * 0.7)),
-		math.max(0.4, size.Z * (0.5 + math.random() * 0.7))
-	)
-	chunk.Color = colors[math.random(1, #colors)]
-	chunk.Material = sourcePart.Material
-	chunk.Transparency = math.max(0, sourcePart.Transparency + 0.1)
-	chunk.CFrame = sourcePart.CFrame * CFrame.new(
-		(math.random() - 0.5) * sourcePart.Size.X,
-		(math.random() - 0.5) * sourcePart.Size.Y,
-		(math.random() - 0.5) * sourcePart.Size.Z
-	)
-	chunk.CanCollide = true
-	chunk:SetAttribute("DebrisChunk", true)
-	chunk.Parent = debrisFolder
-	chunk.AssemblyLinearVelocity = ((chunk.Position - hitPos).Unit + Vector3.new(0, 1.2, 0)) * (8 + math.random() * 14)
-	chunk.AssemblyAngularVelocity = Vector3.new(math.random(-8, 8), math.random(-8, 8), math.random(-8, 8))
-	Debris:AddItem(chunk, GameConfig.DEBRIS_LIFETIME)
-	task.delay(GameConfig.DEBRIS_LIFETIME, function()
-		debrisCount = math.max(0, debrisCount - 1)
-	end)
-end
-
-function DestructionSystem.init()
-	debrisFolder = workspace:FindFirstChild("SpawnedDebris")
-	if not debrisFolder then
-		debrisFolder = Instance.new("Folder")
-		debrisFolder.Name = "SpawnedDebris"
-		debrisFolder.Parent = workspace
-	end
-end
-
-function DestructionSystem.tryDamage(part, damage, hitPos)
-	if not part or not part.Parent then return false end
-	if not part:GetAttribute("Destructible") then return false end
-	local health = part:GetAttribute("Health") or 40
-	health = health - damage
-	part:SetAttribute("Health", health)
-	if health &gt; 0 then
-		Util.playSound(part, GameConfig.SOUNDS.impact, 0.4, 1.1)
-		return false
-	end
-
-	local kind = part:GetAttribute("PropKind") or "Generic"
-	local pos = hitPos or part.Position
-	local chunks = part:GetAttribute("DebrisChunks") or 8
-	local explode = kind == "Barrel"
-
-	Net.event("DamageFX"):FireAllClients({
-		position = pos,
-		amount = 0,
-		kind = "break",
-		color = part.Color,
-	})
-
-	for i = 1, chunks do
-		spawnChunk(part, pos)
-	end
-	Util.playSound(part, kind == "GlassPane" and GameConfig.SOUNDS.splat or GameConfig.SOUNDS.snap, 0.9, 0.9 + math.random() * 0.3)
-
-	if explode then
-		Net.event("WeaponFX"):FireAllClients({ fxType = "explosion", position = pos, radius = 14, color = Color3.fromRGB(255, 140, 60) })
-		DestructionSystem.blast(pos, 14, 45)
-	end
-
-	local parentModel = part:FindFirstAncestorOfClass("Model")
-	part:Destroy()
-	return true
-end
-
-function DestructionSystem.blast(position, radius, damage)
-	for _, part in ipairs(workspace:GetPartBoundsInRadius(position, radius)) do
-		if part:GetAttribute("Destructible") then
-			local dist = (part.Position - position).Magnitude
-			if dist &lt; radius then
-				DestructionSystem.tryDamage(part, damage * (1 - dist / radius), position)
-			end
-		elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
-			local dist = math.max(1, (part.Position - position).Magnitude)
-			if dist &lt; radius then
-				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + ((part.Position - position).Unit + Vector3.new(0, 0.5, 0)) * (40 * (1 - dist / radius))
-			end
-		end
-	end
-end
-
-return DestructionSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX16"><Properties><string name="Name">SpawnSystem</string><ProtectedString name="Source">local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-local NPCConfig = require(ReplicatedStorage.Config.NPCConfig)
-local Security = require(script.Parent.Security)
-local DamageSystem = require(script.Parent.DamageSystem)
-
-local SpawnSystem = {}
-
-local spawnedFolder
-local ownership = {}
-local permissions = GameConfig.PERMISSION_DEFAULTS
-
-local PLACEABLE_PROPS = { "Crate", "Barrel", "Boulder", "Wall", "GlassPane", "TowerBlock", "Trampoline", "Ramp" }
-
-function SpawnSystem.init()
-	spawnedFolder = workspace:FindFirstChild("SpawnedObjects")
-	if not spawnedFolder then
-		spawnedFolder = Instance.new("Folder")
-		spawnedFolder.Name = "SpawnedObjects"
-		spawnedFolder.Parent = workspace
-	end
-end
-
-function SpawnSystem.setPermissions(perms)
-	for key, value in pairs(perms) do
-		permissions[key] = value and true or false
-	end
-	Net.event("PermissionState"):FireAllClients(permissions)
-end
-
-function SpawnSystem.getPermissions()
-	return permissions
-end
-
-local function canSpawn(player, category)
-	if Security.isPrivateServerOwner(player) then return true end
-	if category == "prop" then return permissions.AllowSpawning end
-	if category == "vehicle" then return permissions.AllowVehicles end
-	if category == "objectControl" then return permissions.AllowObjectControl end
-	return permissions.AllowSpawning
-end
-
-local function groundPosition(position)
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { spawnedFolder, workspace:FindFirstChild("NPCs") or spawnedFolder }
-	local result = workspace:Raycast(position + Vector3.new(0, 50, 0), Vector3.new(0, -200, 0), params)
-	if result then
-		return result.Position
-	end
-	return position
-end
-
-local function registerOwnership(player, model)
-	ownership[player] = ownership[player] or {}
-	table.insert(ownership[player], model)
-	model:SetAttribute("OwnerId", player.UserId)
-	while #ownership[player] &gt; GameConfig.MAX_OBJECTS_PER_PLAYER do
-		local oldest = table.remove(ownership[player], 1)
-		if oldest and oldest.Parent then
-			DamageSystem.unregister(oldest)
-			oldest:Destroy()
-		end
-	end
-end
-
-local function countPlayerObjects(player)
-	local count = 0
-	for _, model in ipairs(ownership[player] or {}) do
-		if model.Parent then count = count + 1 end
-	end
-	return count
-end
-
-function SpawnSystem.spawnDummy(player, typeId, position)
-	if not canSpawn(player, "dummy") then return nil end
-	if not Security.checkRate(player, "spawn", 2) then return nil end
-	local cfg = NPCConfig.TYPES[typeId]
-	if not cfg then return nil end
-	if not Security.validPosition(position) then return nil end
-	local character = player.Character
-	local origin = character and character:GetPivot().Position
-	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
-	if countPlayerObjects(player) &gt;= GameConfig.MAX_OBJECTS_PER_PLAYER then return nil end
-
-	local model = ModelBuilder.buildDummy({
-		Name = cfg.Name,
-		TypeId = typeId,
-		Scale = cfg.Scale,
-		WalkSpeed = cfg.WalkSpeed,
-		Health = cfg.Health,
-		BodyColor = cfg.BodyColor,
-		ShirtColor = cfg.ShirtColor,
-		HeadColor = cfg.HeadColor,
-		Metal = cfg.Metal,
-	}, groundPosition(position))
-	model.Parent = spawnedFolder
-	DamageSystem.register(model)
-	registerOwnership(player, model)
-	return model
-end
-
-function SpawnSystem.spawnCreature(player, kind, position)
-	if not canSpawn(player, "dummy") then return nil end
-	if not Security.checkRate(player, "spawn", 2) then return nil end
-	if not NPCConfig.CREATURES[kind] then return nil end
-	if not Security.validPosition(position) then return nil end
-	local character = player.Character
-	local origin = character and character:GetPivot().Position
-	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
-
-	local model = ModelBuilder.buildCreature(kind, groundPosition(position))
-	model.Parent = spawnedFolder
-	DamageSystem.register(model)
-	registerOwnership(player, model)
-	return model
-end
-
-function SpawnSystem.spawnProp(player, propName, position)
-	if not canSpawn(player, "prop") then return nil end
-	if not Security.checkRate(player, "spawn", 4) then return nil end
-	if not table.find(PLACEABLE_PROPS, propName) then return nil end
-	if not Security.validPosition(position) then return nil end
-	local character = player.Character
-	local origin = character and character:GetPivot().Position
-	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
-	if countPlayerObjects(player) &gt;= GameConfig.MAX_OBJECTS_PER_PLAYER then return nil end
-
-	local model = ModelBuilder.buildProp(propName, groundPosition(position))
-	if not model then return nil end
-	model.Parent = spawnedFolder
-	registerOwnership(player, model)
-	return model
-end
-
-function SpawnSystem.getFolder()
-	return spawnedFolder
-end
-
-function SpawnSystem.cleanupPlayer(player)
-	for _, model in ipairs(ownership[player] or {}) do
-		if model.Parent then
-			DamageSystem.unregister(model)
-			model:Destroy()
-		end
-	end
-	ownership[player] = nil
-end
-
-function SpawnSystem.clearAll()
-	for _, model in ipairs(spawnedFolder:GetChildren()) do
-		DamageSystem.unregister(model)
-		model:Destroy()
-	end
-	ownership = {}
-end
-
-return SpawnSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX17"><Properties><string name="Name">WeaponSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
-local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-local Security = require(script.Parent.Security)
-local DamageSystem = require(script.Parent.DamageSystem)
-local RagdollSystem = require(script.Parent.RagdollSystem)
-local DestructionSystem = require(script.Parent.DestructionSystem)
-
-local WeaponSystem = {}
-
-local cooldowns = {}
-local weaponFolder
-
-local function getEquippedWeapon(player)
-	local character = player.Character
-	if not character then return nil end
-	for _, item in ipairs(character:GetChildren()) do
-		if item:IsA("Tool") and item:GetAttribute("WeaponName") then
-			return item, item:GetAttribute("WeaponName")
-		end
-	end
-	return nil
-end
-
-function WeaponSystem.equip(player, weaponName)
-	if not Security.validString(weaponName, 40) then return false end
-	if not Security.checkRate(player, "equip", 5) then return false end
-	local cfg = WeaponConfig.WEAPONS[weaponName]
-	if not cfg then return false end
-	local character = player.Character
-	if not character then return false end
-
-	for _, item in ipairs(character:GetChildren()) do
-		if item:IsA("Tool") and (item:GetAttribute("WeaponName") or item:GetAttribute("ToolName")) then
-			item:Destroy()
-		end
-	end
-	local tool = ModelBuilder.buildWeaponTool(weaponName)
-	tool.Parent = character
-	Util.playSound(tool:FindFirstChild("Handle"), GameConfig.SOUNDS.ping, 0.4, 1.2)
-	return true
-end
-
-local function findTargetModel(part)
-	return Util.findDummy(part)
-end
-
-local function rayHit(player, cfg, origin, direction, weaponName)
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { player.Character, weaponFolder }
-	local exclude = workspace:FindFirstChild("SpawnedDebris")
-	if exclude then table.insert(params.FilterDescendantsInstances, exclude) end
-
-	local result = workspace:Raycast(origin, direction * cfg.Range, params)
-	local endPoint = result and result.Position or (origin + direction * cfg.Range)
-
-	if result then
-		local part = result.Instance
-		local dummy = findTargetModel(part)
-		if dummy then
-			local headMult = cfg.HeadMult or 1
-			DamageSystem.applyDamage(dummy, part, cfg.Damage, origin, {
-				knockback = cfg.Knockback or 0,
-				ragdollForce = cfg.RagdollForce or 50,
-				headMult = headMult,
-			})
-		else
-			DestructionSystem.tryDamage(part, cfg.Damage, result.Position)
-			if not part.Anchored then
-				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + direction * ((cfg.Knockback or 10) * 0.2)
-			end
-		end
-	end
-
-	Net.event("WeaponFX"):FireAllClients({
-		fxType = cfg.BeamColor and "beam" or "bullet",
-		from = origin,
-		to = endPoint,
-		color = cfg.BeamColor or Color3.fromRGB(255, 220, 150),
-		width = weaponName == "Railgun" and 0.6 or 0.15,
-	})
-	Util.playSound(player.Character and player.Character.PrimaryPart or workspace.Terrain, GameConfig.SOUNDS.swoosh, 0.5, weaponName == "SniperRifle" and 0.8 or 1.2)
-	return result
-end
-
-local function launchProjectile(player, cfg, origin, direction, weaponName)
-	local projectile = Instance.new("Part")
-	projectile.Shape = Enum.PartType.Ball
-	projectile.Size = Vector3.new(1.2, 1.2, 1.2)
-	projectile.Color = cfg.BeamColor or Color3.fromRGB(180, 100, 255)
-	projectile.Material = Enum.Material.Neon
-	projectile.CanCollide = false
-	projectile.CFrame = CFrame.new(origin)
-	projectile.Parent = weaponFolder
-	projectile.AssemblyLinearVelocity = direction * (cfg.ProjectileSpeed or 140)
-
-	local light = Instance.new("PointLight")
-	light.Color = projectile.Color
-	light.Range = 12
-	light.Parent = projectile
-
-	local traveled = 0
-	local step
-	step = projectile.Touched:Connect(function(hit)
-		if hit:IsDescendantOf(player.Character or projectile) then return end
-		step:Disconnect()
-		local pos = projectile.Position
-		projectile:Destroy()
-		Net.event("WeaponFX"):FireAllClients({
-			fxType = "explosion",
-			position = pos,
-			radius = cfg.BlastRadius or 20,
-			color = cfg.BeamColor or Color3.fromRGB(180, 100, 255),
-		})
-		Util.playSound(workspace.Terrain, GameConfig.SOUNDS.boom, 1, 0.9)
-		DestructionSystem.blast(pos, cfg.BlastRadius or 20, cfg.Damage)
-		DamageSystem.explode(pos, cfg.BlastRadius or 20, cfg.Damage, player)
-	end)
-	Debris:AddItem(projectile, 4)
-end
-
-function WeaponSystem.fire(player, origin, direction)
-	local tool, weaponName = getEquippedWeapon(player)
-	if not weaponName then return end
-	if not Security.checkRate(player, "fire_" .. weaponName, 20) then return end
-	local cfg = WeaponConfig.WEAPONS[weaponName]
-	if not cfg or cfg.Class == "Melee" then return end
-	if not Security.validPosition(origin) or not Security.validPosition(direction, Vector3.zero, 2) then return end
-
-	local character = player.Character
-	local head = character and character:FindFirstChild("Head")
-	if not head or not character.PrimaryPart then return end
-	if (origin - head.Position).Magnitude &gt; 12 then return end
-
-	local now = os.clock()
-	local last = cooldowns[player] or 0
-	if now - last &lt; cfg.Cooldown then return end
-	cooldowns[player] = now
-
-	local dir = direction.Magnitude &gt; 0 and direction.Unit or Vector3.new(0, 0, -1)
-	if cfg.Class == "Launcher" then
-		launchProjectile(player, cfg, origin + dir * 2, dir, weaponName)
-	else
-		rayHit(player, cfg, origin, dir, weaponName)
-		if cfg.Pierce then
-			local second = rayHit(player, cfg, origin + dir * (cfg.Range * 0.5), dir, weaponName)
-		end
-	end
-end
-
-function WeaponSystem.melee(player)
-	local tool, weaponName = getEquippedWeapon(player)
-	if not weaponName then return end
-	local cfg = WeaponConfig.WEAPONS[weaponName]
-	if not cfg or cfg.Class ~= "Melee" then return end
-	if not Security.checkRate(player, "melee", 5) then return end
-
-	local now = os.clock()
-	local last = cooldowns[player] or 0
-	if now - last &lt; cfg.Cooldown then return end
-	cooldowns[player] = now
-
-	local character = player.Character
-	if not character or not character.PrimaryPart then return end
-	local rootPos = character.PrimaryPart.Position
-	local look = character.PrimaryPart.CFrame.LookVector
-	local center = rootPos + look * (cfg.Range * 0.5)
-
-	local hitParts = workspace:GetPartBoundsInBox(CFrame.new(center, center + look), Vector3.new(cfg.Range, 6, cfg.Range))
-	local damaged = {}
-	for _, part in ipairs(hitParts) do
-		local dummy = findTargetModel(part)
-		if dummy and not damaged[dummy] and dummy ~= character then
-			damaged[dummy] = true
-			DamageSystem.applyDamage(dummy, part, cfg.Damage, rootPos, {
-				knockback = cfg.Knockback,
-				ragdollForce = cfg.RagdollForce,
-			})
-		elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
-			part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + look * (cfg.Knockback * 0.15) + Vector3.new(0, 8, 0)
-		elseif part:GetAttribute("Destructible") then
-			DestructionSystem.tryDamage(part, cfg.Damage, part.Position)
-		end
-	end
-
-	Net.event("WeaponFX"):FireAllClients({
-		fxType = "slash",
-		from = center,
-		color = cfg.BladeColor or Color3.fromRGB(255, 255, 255),
-	})
-	Util.playSound(character.PrimaryPart, GameConfig.SOUNDS.swoosh, 0.7, 1.1)
-end
-
-function WeaponSystem.getEquippedWeapon(player)
-	return getEquippedWeapon(player)
-end
-
-function WeaponSystem.init()
-	weaponFolder = workspace:FindFirstChild("Projectiles")
-	if not weaponFolder then
-		weaponFolder = Instance.new("Folder")
-		weaponFolder.Name = "Projectiles"
-		weaponFolder.Parent = workspace
-	end
-end
-
-return WeaponSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX18"><Properties><string name="Name">ToolSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
-local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-local Security = require(script.Parent.Security)
-local DamageSystem = require(script.Parent.DamageSystem)
-local RagdollSystem = require(script.Parent.RagdollSystem)
-local DestructionSystem = require(script.Parent.DestructionSystem)
-local MedicalSystem = require(script.Parent.MedicalSystem)
-
-local ToolSystem = {}
-
-local grabs = {}
-local magnetOn = {}
-
-local function getEquippedTool(player)
-	local character = player.Character
-	if not character then return nil end
-	for _, item in ipairs(character:GetChildren()) do
-		if item:IsA("Tool") and item:GetAttribute("ToolName") then
-			return item, item:GetAttribute("ToolName")
-		end
-	end
-	return nil
-end
-
-function ToolSystem.equip(player, toolName)
-	if not Security.validString(toolName, 40) then return false end
-	if not Security.checkRate(player, "equip", 5) then return false end
-	if not WeaponConfig.TOOLS[toolName] then return false end
-	local character = player.Character
-	if not character then return false end
-
-	for _, item in ipairs(character:GetChildren()) do
-		if item:IsA("Tool") and (item:GetAttribute("WeaponName") or item:GetAttribute("ToolName")) then
-			item:Destroy()
-		end
-	end
-	local tool = ModelBuilder.buildToolItem(toolName)
-	tool.Parent = character
-	Util.playSound(tool:FindFirstChild("Handle"), GameConfig.SOUNDS.ping, 0.4, 1.2)
-	return true
-end
-
-local function releaseGrab(player, launch)
-	local grab = grabs[player]
-	if not grab then return end
-	grabs[player] = nil
-	if grab.anchor then grab.anchor:Destroy() end
-	if grab.constraint then grab.constraint:Destroy() end
-	if grab.orientation then grab.orientation:Destroy() end
-	local part = grab.part
-	if part and part.Parent then
-		pcall(function() part:SetNetworkOwnershipAuto() end)
-		if launch then
-			local char = player.Character
-			local look = char and char.PrimaryPart and char.PrimaryPart.CFrame.LookVector or Vector3.new(0, 0, -1)
-			part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + look * 90 + Vector3.new(0, 10, 0)
-			Util.playSound(part, GameConfig.SOUNDS.swoosh, 0.7, 1)
-		end
-	end
-end
-
-function ToolSystem.grab(player, targetPart, holdPos)
-	local tool, toolName = getEquippedTool(player)
-	if not toolName or (toolName ~= "Grabber" and toolName ~= "GravityGun" and toolName ~= "Mover") then return end
-	if not Security.checkRate(player, "grab", 4) then return end
-	if typeof(targetPart) ~= "Instance" or not targetPart:IsA("BasePart") then return end
-	if targetPart.Anchored then return end
-	local character = player.Character
-	if not character or not character.PrimaryPart then return end
-	if (targetPart.Position - character.PrimaryPart.Position).Magnitude &gt; 18 then return end
-
-	releaseGrab(player, false)
-
-	local model = targetPart:FindFirstAncestorOfClass("Model")
-	local anchor = Instance.new("Part")
-	anchor.Name = "GrabAnchor"
-	anchor.Size = Vector3.new(1, 1, 1)
-	anchor.Transparency = 1
-	anchor.CanCollide = false
-	anchor.CanQuery = false
-	anchor.Anchored = true
-	anchor.CFrame = CFrame.new(targetPart.Position)
-	anchor.Parent = character
-
-	local att0 = Instance.new("Attachment")
-	att0.Parent = anchor
-	local att1 = Instance.new("Attachment")
-	att1.Parent = targetPart
-
-	local align = Instance.new("AlignPosition")
-	align.Attachment0 = att0
-	align.Attachment1 = att1
-	align.MaxForce = 60000
-	align.MaxVelocity = 60
-	align.Responsiveness = 40
-	align.Parent = anchor
-
-	local orient = Instance.new("AlignOrientation")
-	orient.Attachment0 = att0
-	orient.Attachment1 = att1
-	orient.MaxTorque = 20000
-	orient.Responsiveness = 20
-	orient.Parent = anchor
-
-	pcall(function() targetPart:SetNetworkOwner(player) end)
-
-	grabs[player] = { part = targetPart, anchor = anchor, constraint = align, orientation = orient }
-	Util.playSound(targetPart, GameConfig.SOUNDS.ping, 0.35, 1.4)
-end
-
-function ToolSystem.grabUpdate(player, position)
-	local grab = grabs[player]
-	if not grab or not grab.anchor then return end
-	if not Security.validPosition(position) then return end
-	if not Security.checkRate(player, "grabUpdate", 25) then return end
-	local character = player.Character
-	if not character or not character.PrimaryPart then return end
-	if (position - character.PrimaryPart.Position).Magnitude &gt; 30 then return end
-	grab.anchor.CFrame = CFrame.new(position)
-end
-
-function ToolSystem.release(player, launch)
-	local grab = grabs[player]
-	if not grab then return end
-	releaseGrab(player, launch)
-end
-
-local function freezePart(part, frozen)
-	if frozen then
-		if part:GetAttribute("Frozen") then return end
-		part:SetAttribute("Frozen", true)
-		part:SetAttribute("_WasAnchored", part.Anchored)
-		part.Anchored = true
-		part:SetAttribute("_OldColor", part.Color)
-		part.Color = Color3.fromRGB(160, 220, 255)
-		part.Material = Enum.Material.Ice
-		Util.playSound(part, GameConfig.SOUNDS.impact, 0.5, 1.4)
-		Net.event("ToolFX"):FireAllClients({ fxType = "freeze", position = part.Position, color = Color3.fromRGB(160, 220, 255) })
-	else
-		if not part:GetAttribute("Frozen") then return end
-		part.Anchored = part:GetAttribute("_WasAnchored") or false
-		part.Color = part:GetAttribute("_OldColor") or part.Color
-		part:SetAttribute("Frozen", false)
-		Util.playSound(part, GameConfig.SOUNDS.snap, 0.4, 1.2)
-	end
-end
-
-local function hammerSmash(player)
-	local character = player.Character
-	if not character or not character.PrimaryPart then return end
-	if not Security.checkRate(player, "hammer", 2) then return end
-	local root = character.PrimaryPart
-	local look = root.CFrame.LookVector
-	local center = root.Position + look * 5
-
-	Net.event("WeaponFX"):FireAllClients({ fxType = "shockwave", position = center, radius = 10, color = Color3.fromRGB(255, 180, 90) })
-	Util.playSound(root, GameConfig.SOUNDS.boom, 0.8, 1.1)
-
-	for _, part in ipairs(workspace:GetPartBoundsInRadius(center, 10)) do
-		if not part:IsDescendantOf(character) then
-			local dummy = Util.findDummy(part)
-			if dummy then
-				DamageSystem.applyDamage(dummy, part, 20, root.Position, { knockback = 90, ragdollForce = 50 })
-			elseif part:GetAttribute("Destructible") then
-				DestructionSystem.tryDamage(part, 60, part.Position)
-			elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
-				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + ((part.Position - center).Unit + Vector3.new(0, 0.8, 0)) * 60
-			end
-		end
-	end
-end
-
-function ToolSystem.useTool(player, action, data)
-	local tool, toolName = getEquippedTool(player)
-	if not toolName then return end
-	data = data or {}
-
-	if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
-		if action == "grab" then
-			ToolSystem.grab(player, data.part, data.position)
-		elseif action == "release" then
-			ToolSystem.release(player, toolName == "GravityGun" and data.launch == true)
-		end
-	elseif toolName == "Freezer" then
-		if action == "activate" and Security.checkRate(player, "freeze", 3) then
-			local part = data.part
-			if typeof(part) == "Instance" and part:IsA("BasePart") and player.Character and player.Character.PrimaryPart
-				and (part.Position - player.Character.PrimaryPart.Position).Magnitude &lt; 60 then
-				freezePart(part, not part:GetAttribute("Frozen"))
-			end
-		end
-	elseif toolName == "Hammer" then
-		if action == "activate" then
-			hammerSmash(player)
-		end
-	elseif toolName == "Healer" then
-		if action == "activate" and Security.checkRate(player, "heal", 2) then
-			local model = data.model
-			if typeof(model) == "Instance" and model:IsA("Model") then
-				MedicalSystem.healTarget(player, model, data.limb)
-			end
-		end
-	elseif toolName == "Scanner" then
-		if action == "activate" then
-			local model = data.model
-			if typeof(model) == "Instance" and model:IsA("Model") then
-				Net.event("DummyUpdate"):FireClient(player, {
-					model = model,
-					data = DamageSystem.getLimbData(model),
-				})
-			end
-		end
-	elseif toolName == "MegaMagnet" then
-		if action == "toggle" then
-			magnetOn[player] = not magnetOn[player]
-			Util.playSound(player.Character and player.Character.PrimaryPart, GameConfig.SOUNDS.ping, 0.5, magnetOn[player] and 1.4 or 0.8)
-		end
-	end
-end
-
-local function magnetTick()
-	for player, active in pairs(magnetOn) do
-		if active then
-			local character = player.Character
-			local root = character and character.PrimaryPart
-			if root then
-				if getEquippedTool(player) then
-					local count = 0
-					for _, part in ipairs(workspace:GetPartBoundsInRadius(root.Position, 28)) do
-						if count &gt;= 30 then break end
-						if not part.Anchored and not part:GetAttribute("DebrisChunk") and not part:IsDescendantOf(character)
-							and not Util.findDummy(part) then
-							count = count + 1
-							local dir = (root.Position + Vector3.new(0, 4, 0) - part.Position)
-							if dir.Magnitude &gt; 4 then
-								part.AssemblyLinearVelocity = part.AssemblyLinearVelocity:Lerp(dir.Unit * 40, 0.3)
-							end
-						end
-					end
-				end
-			end
-		end
-	end
-end
-
-function ToolSystem.start()
-	task.spawn(function()
-		while true do
-			task.wait(0.12)
-			pcall(magnetTick)
-		end
-	end)
-end
-
-function ToolSystem.playerRemoved(player)
-	releaseGrab(player, false)
-	magnetOn[player] = nil
-end
-
-return ToolSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX19"><Properties><string name="Name">MedicalSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Net = require(ReplicatedStorage.Modules.Net)
-local Util = require(ReplicatedStorage.Modules.Util)
-local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
-local GameConfig = require(ReplicatedStorage.Config.GameConfig)
-local Security = require(script.Parent.Security)
-local DamageSystem = require(script.Parent.DamageSystem)
-local RagdollSystem = require(script.Parent.RagdollSystem)
-
-local MedicalSystem = {}
-
-local medkitsFolder
-
-function MedicalSystem.init()
-	medkitsFolder = workspace:FindFirstChild("SpawnedObjects") or Instance.new("Folder")
-end
-
-function MedicalSystem.healTarget(player, model, limbName)
-	if not Security.checkRate(player, "heal", 2) then return end
-	local character = player.Character
-	if not character or not character.PrimaryPart then return end
-	if typeof(model) ~= "Instance" or not model:IsA("Model") then return end
-	local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart")
-	if not root then return end
-	if (root.Position - character.PrimaryPart.Position).Magnitude &gt; 30 then return end
-
-	if model:GetAttribute("Detached_" .. tostring(limbName)) then
-		DamageSystem.reattachLimb(model, limbName)
-		Net.event("Notify"):FireClient(player, { text = "Limb reattached: " .. tostring(limbName), color = Color3.fromRGB(110, 255, 130) })
-	else
-		DamageSystem.heal(model, 35, true)
-	end
-	Util.playSound(root, GameConfig.SOUNDS.ping, 0.5, 1.5)
-	Net.event("ToolFX"):FireAllClients({ fxType = "heal", position = root.Position, color = Color3.fromRGB(110, 255, 130) })
-end
-
-function MedicalSystem.revive(player, model)
-	if not Security.checkRate(player, "revive", 1) then return end
-	if typeof(model) ~= "Instance" or not model:IsA("Model") then return end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if not humanoid or humanoid.Health &gt; 0 then
-		Net.event("Notify"):FireClient(player, { text = "Target is not down.", color = Color3.fromRGB(255, 200, 90) })
-		return
-	end
-	local deathTime = model:GetAttribute("DeathTime")
-	if not deathTime or os.clock() - deathTime &gt; 30 then
-		Net.event("Notify"):FireClient(player, { text = "Too late to revive.", color = Color3.fromRGB(255, 90, 90) })
-		return
-	end
-	humanoid.Health = humanoid.MaxHealth * 0.6
-	for _, limbName in ipairs({ "LeftLowerLeg", "RightLowerLeg", "LeftLowerArm", "RightLowerArm" }) do
-		if model:GetAttribute("Detached_" .. limbName) then
-			DamageSystem.reattachLimb(model, limbName)
-		end
-	end
-	RagdollSystem.unragdoll(model)
-	Util.playSound(model.PrimaryPart, GameConfig.SOUNDS.ping, 0.6, 1.2)
-	Net.event("ToolFX"):FireAllClients({ fxType = "heal", position = model:GetPivot().Position, color = Color3.fromRGB(110, 255, 130) })
-end
-
-function MedicalSystem.spawnMedkit(player, position)
-	if not Security.checkRate(player, "medkit", 2) then return end
-	if typeof(position) ~= "Vector3" then return end
-	local character = player.Character
-	local origin = character and character:GetPivot().Position
-	if not origin or (position - origin).Magnitude &gt; 60 then return end
-
-	local kit = Instance.new("Part")
-	kit.Name = "Medkit"
-	kit.Size = Vector3.new(2, 1.2, 1.6)
-	kit.Color = Color3.fromRGB(240, 240, 245)
-	kit.Material = Enum.Material.SmoothPlastic
-	kit.CFrame = CFrame.new(position + Vector3.new(0, 2, 0))
-	kit.Parent = medkitsFolder
-
-	local cross = Instance.new("Part")
-	cross.Size = Vector3.new(1.4, 0.3, 0.3)
-	cross.Color = Color3.fromRGB(230, 60, 60)
-	cross.Material = Enum.Material.Neon
-	cross.CanCollide = false
-	cross.CFrame = kit.CFrame * CFrame.new(0, 0.6, 0)
-	cross.Parent = kit
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = kit
-	weld.Part1 = cross
-	weld.Parent = cross
-	local cross2 = cross:Clone()
-	cross2.Size = Vector3.new(0.3, 0.3, 1.4)
-	cross2.CFrame = kit.CFrame * CFrame.new(0, 0.6, 0)
-	cross2.Parent = kit
-	local weld2 = Instance.new("WeldConstraint")
-	weld2.Part0 = kit
-	weld2.Part1 = cross2
-	weld2.Parent = cross2
-
-	local claimed = false
-	kit.Touched:Connect(function(hit)
-		if claimed then return end
-		local model = Util.findDummy(hit)
-		if model then
-			local humanoid = model:FindFirstChildOfClass("Humanoid")
-			if humanoid and humanoid.Health &gt; 0 and humanoid.Health &lt; humanoid.MaxHealth then
-				claimed = true
-				DamageSystem.heal(model, 50, true)
-				Util.playSound(kit, GameConfig.SOUNDS.ping, 0.6, 1.6)
-				kit:Destroy()
-			end
-		end
-	end)
-	Debris:AddItem(kit, 120)
-end
-
-return MedicalSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX20"><Properties><string name="Name">NPCSystem</string><ProtectedString name="Source">local Players = game:GetService("Players")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX32"><Properties><string name="Name">NPCSystem</string><ProtectedString name="Source">local Players = game:GetService("Players")
 local Chat = game:GetService("Chat")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Net = require(ReplicatedStorage.Modules.Net)
@@ -3435,7 +2164,1165 @@ function NPCSystem.init(folder)
 end
 
 return NPCSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX21"><Properties><string name="Name">VehicleSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX33"><Properties><string name="Name">RagdollSystem</string><ProtectedString name="Source">local GameConfig = require(game:GetService("ReplicatedStorage").Config.GameConfig)
+local RagdollUtil = require(game:GetService("ReplicatedStorage").Modules.RagdollUtil)
+
+local RagdollSystem = {}
+
+local ragdolledCount = 0
+
+local function onRagdollStart(model)
+	ragdolledCount = ragdolledCount + 1
+	model:SetAttribute("_wasAutoRotate", false)
+end
+
+function RagdollSystem.ragdoll(model, force)
+	if not model or not model.Parent then return false end
+	if model:GetAttribute("Ragdolled") then return false end
+	if not force and ragdolledCount &gt;= GameConfig.MAX_RAGDOLLS then
+		return false
+	end
+	if not model:FindFirstChildOfClass("Humanoid") then return false end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("Motor6D") then
+			onRagdollStart(model)
+			break
+		end
+	end
+	RagdollUtil.ragdoll(model)
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = 0
+	end
+	return true
+end
+
+function RagdollSystem.unragdoll(model)
+	if not model or not model.Parent then return false end
+	if not model:GetAttribute("Ragdolled") then return false end
+	if ragdolledCount &gt; 0 then
+		ragdolledCount = ragdolledCount - 1
+	end
+	RagdollUtil.unragdoll(model)
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	local baseSpeed = model:GetAttribute("BaseWalkSpeed")
+	if humanoid and baseSpeed then
+		humanoid.WalkSpeed = baseSpeed
+	end
+	return true
+end
+
+function RagdollSystem.toggle(model)
+	if model:GetAttribute("Ragdolled") then
+		return RagdollSystem.unragdoll(model)
+	end
+	return RagdollSystem.ragdoll(model)
+end
+
+function RagdollSystem.count()
+	return ragdolledCount
+end
+
+function RagdollSystem.applyKnockback(model, direction, force)
+	local hrp = model and model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Torso") or model.PrimaryPart
+	if not hrp then return end
+	hrp.AssemblyLinearVelocity = hrp.AssemblyLinearVelocity + direction.Unit * force + Vector3.new(0, force * 0.35, 0)
+end
+
+return RagdollSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX34"><Properties><string name="Name">SettingsService</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Net = require(ReplicatedStorage.Modules.Net)
+local Security = require(script.Parent.Security)
+local SpawnSystem = require(script.Parent.SpawnSystem)
+
+local SettingsService = {}
+
+local permissions = {
+	AllowSpawning = true,
+	AllowEvents = true,
+	AllowVehicles = true,
+	AllowObjectControl = true,
+}
+
+local playerSettings = {}
+
+local function getSettings(player)
+	if not playerSettings[player] then
+		playerSettings[player] = {
+			BloodEffects = true,
+			ScreenShake = true,
+			Quality = "High",
+		}
+	end
+	return playerSettings[player]
+end
+
+function SettingsService.getPermissions()
+	return permissions
+end
+
+function SettingsService.updatePermission(player, key, value)
+	if not Security.isPrivateServerOwner(player) then
+		Net.event("Notify"):FireClient(player, { text = "Only the private server owner can change permissions.", color = Color3.fromRGB(255, 90, 90) })
+		return
+	end
+	if permissions[key] == nil then return end
+	permissions[key] = value and true or false
+	SpawnSystem.setPermissions(permissions)
+end
+
+function SettingsService.updateSetting(player, key, value)
+	local settings = getSettings(player)
+	if key == "BloodEffects" then
+		settings.BloodEffects = value and true or false
+	elseif key == "ScreenShake" then
+		settings.ScreenShake = value and true or false
+	elseif key == "Quality" then
+		settings.Quality = tostring(value)
+	end
+	Net.event("PermissionState"):FireClient(player, {
+		settings = settings,
+		permissions = permissions,
+	})
+end
+
+function SettingsService.getSettings(player)
+	return getSettings(player)
+end
+
+function SettingsService.playerRemoved(player)
+	playerSettings[player] = nil
+end
+
+return SettingsService
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX35"><Properties><string name="Name">Security</string><ProtectedString name="Source">local Security = {}
+
+local buckets = {}
+
+function Security.checkRate(player, key, maxPerSecond)
+	local id = player.UserId .. "_" .. key
+	local now = os.clock()
+	local bucket = buckets[id]
+	if not bucket then
+		bucket = { tokens = math.max(1, maxPerSecond), last = now }
+		buckets[id] = bucket
+	end
+	bucket.tokens = math.min(maxPerSecond, bucket.tokens + (now - bucket.last) * maxPerSecond)
+	bucket.last = now
+	if bucket.tokens &lt; 1 then
+		return false
+	end
+	bucket.tokens = bucket.tokens - 1
+	return true
+end
+
+function Security.resetPlayer(player)
+	for key in pairs(buckets) do
+		if key:sub(1, #tostring(player.UserId) + 1) == tostring(player.UserId) .. "_" then
+			buckets[key] = nil
+		end
+	end
+end
+
+local function isFiniteVector(v)
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) &lt; 1e6 and math.abs(v.Y) &lt; 1e6 and math.abs(v.Z) &lt; 1e6
+end
+
+function Security.validPosition(pos, origin, maxDistance)
+	if not isFiniteVector(pos) then return false end
+	if origin then
+		if not isFiniteVector(origin) then return false end
+		if (pos - origin).Magnitude &gt; (maxDistance or 250) then return false end
+	end
+	return true
+end
+
+function Security.validString(s, maxLen)
+	return type(s) == "string" and #s &lt;= (maxLen or 64)
+end
+
+function Security.validNumber(n, min, max)
+	return type(n) == "number" and n == n and n &gt;= (min or -math.huge) and n &lt;= (max or math.huge)
+end
+
+function Security.isPrivateServerOwner(player)
+	local ok, ownerId = pcall(function() return game.PrivateServerOwnerId end)
+	return ok and ownerId == player.UserId
+end
+
+return Security
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX36"><Properties><string name="Name">ToolSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
+local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local Security = require(script.Parent.Security)
+local DamageSystem = require(script.Parent.DamageSystem)
+local RagdollSystem = require(script.Parent.RagdollSystem)
+local DestructionSystem = require(script.Parent.DestructionSystem)
+local MedicalSystem = require(script.Parent.MedicalSystem)
+
+local ToolSystem = {}
+
+local grabs = {}
+local magnetOn = {}
+
+local function getEquippedTool(player)
+	local character = player.Character
+	if not character then return nil end
+	for _, item in ipairs(character:GetChildren()) do
+		if item:IsA("Tool") and item:GetAttribute("ToolName") then
+			return item, item:GetAttribute("ToolName")
+		end
+	end
+	return nil
+end
+
+function ToolSystem.equip(player, toolName)
+	if not Security.validString(toolName, 40) then return false end
+	if not Security.checkRate(player, "equip", 5) then return false end
+	if not WeaponConfig.TOOLS[toolName] then return false end
+	local character = player.Character
+	if not character then return false end
+
+	for _, item in ipairs(character:GetChildren()) do
+		if item:IsA("Tool") and (item:GetAttribute("WeaponName") or item:GetAttribute("ToolName")) then
+			item:Destroy()
+		end
+	end
+	local tool = ModelBuilder.buildToolItem(toolName)
+	tool.Parent = character
+	Util.playSound(tool:FindFirstChild("Handle"), GameConfig.SOUNDS.ping, 0.4, 1.2)
+	return true
+end
+
+local function releaseGrab(player, launch)
+	local grab = grabs[player]
+	if not grab then return end
+	grabs[player] = nil
+	if grab.anchor then grab.anchor:Destroy() end
+	if grab.constraint then grab.constraint:Destroy() end
+	if grab.orientation then grab.orientation:Destroy() end
+	local part = grab.part
+	if part and part.Parent then
+		pcall(function() part:SetNetworkOwnershipAuto() end)
+		if launch then
+			local char = player.Character
+			local look = char and char.PrimaryPart and char.PrimaryPart.CFrame.LookVector or Vector3.new(0, 0, -1)
+			part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + look * 90 + Vector3.new(0, 10, 0)
+			Util.playSound(part, GameConfig.SOUNDS.swoosh, 0.7, 1)
+		end
+	end
+end
+
+function ToolSystem.grab(player, targetPart, holdPos)
+	local tool, toolName = getEquippedTool(player)
+	if not toolName or (toolName ~= "Grabber" and toolName ~= "GravityGun" and toolName ~= "Mover") then return end
+	if not Security.checkRate(player, "grab", 4) then return end
+	if typeof(targetPart) ~= "Instance" or not targetPart:IsA("BasePart") then return end
+	if targetPart.Anchored then return end
+	local character = player.Character
+	if not character or not character.PrimaryPart then return end
+	if (targetPart.Position - character.PrimaryPart.Position).Magnitude &gt; 18 then return end
+
+	releaseGrab(player, false)
+
+	local model = targetPart:FindFirstAncestorOfClass("Model")
+	local anchor = Instance.new("Part")
+	anchor.Name = "GrabAnchor"
+	anchor.Size = Vector3.new(1, 1, 1)
+	anchor.Transparency = 1
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.Anchored = true
+	anchor.CFrame = CFrame.new(targetPart.Position)
+	anchor.Parent = character
+
+	local att0 = Instance.new("Attachment")
+	att0.Parent = anchor
+	local att1 = Instance.new("Attachment")
+	att1.Parent = targetPart
+
+	local align = Instance.new("AlignPosition")
+	align.Attachment0 = att0
+	align.Attachment1 = att1
+	align.MaxForce = 60000
+	align.MaxVelocity = 60
+	align.Responsiveness = 40
+	align.Parent = anchor
+
+	local orient = Instance.new("AlignOrientation")
+	orient.Attachment0 = att0
+	orient.Attachment1 = att1
+	orient.MaxTorque = 20000
+	orient.Responsiveness = 20
+	orient.Parent = anchor
+
+	pcall(function() targetPart:SetNetworkOwner(player) end)
+
+	grabs[player] = { part = targetPart, anchor = anchor, constraint = align, orientation = orient }
+	Util.playSound(targetPart, GameConfig.SOUNDS.ping, 0.35, 1.4)
+end
+
+function ToolSystem.grabUpdate(player, position)
+	local grab = grabs[player]
+	if not grab or not grab.anchor then return end
+	if not Security.validPosition(position) then return end
+	if not Security.checkRate(player, "grabUpdate", 25) then return end
+	local character = player.Character
+	if not character or not character.PrimaryPart then return end
+	if (position - character.PrimaryPart.Position).Magnitude &gt; 30 then return end
+	grab.anchor.CFrame = CFrame.new(position)
+end
+
+function ToolSystem.release(player, launch)
+	local grab = grabs[player]
+	if not grab then return end
+	releaseGrab(player, launch)
+end
+
+local function freezePart(part, frozen)
+	if frozen then
+		if part:GetAttribute("Frozen") then return end
+		part:SetAttribute("Frozen", true)
+		part:SetAttribute("_WasAnchored", part.Anchored)
+		part.Anchored = true
+		part:SetAttribute("_OldColor", part.Color)
+		part.Color = Color3.fromRGB(160, 220, 255)
+		part.Material = Enum.Material.Ice
+		Util.playSound(part, GameConfig.SOUNDS.impact, 0.5, 1.4)
+		Net.event("ToolFX"):FireAllClients({ fxType = "freeze", position = part.Position, color = Color3.fromRGB(160, 220, 255) })
+	else
+		if not part:GetAttribute("Frozen") then return end
+		part.Anchored = part:GetAttribute("_WasAnchored") or false
+		part.Color = part:GetAttribute("_OldColor") or part.Color
+		part:SetAttribute("Frozen", false)
+		Util.playSound(part, GameConfig.SOUNDS.snap, 0.4, 1.2)
+	end
+end
+
+local function hammerSmash(player)
+	local character = player.Character
+	if not character or not character.PrimaryPart then return end
+	if not Security.checkRate(player, "hammer", 2) then return end
+	local root = character.PrimaryPart
+	local look = root.CFrame.LookVector
+	local center = root.Position + look * 5
+
+	Net.event("WeaponFX"):FireAllClients({ fxType = "shockwave", position = center, radius = 10, color = Color3.fromRGB(255, 180, 90) })
+	Util.playSound(root, GameConfig.SOUNDS.boom, 0.8, 1.1)
+
+	for _, part in ipairs(workspace:GetPartBoundsInRadius(center, 10)) do
+		if not part:IsDescendantOf(character) then
+			local dummy = Util.findDummy(part)
+			if dummy then
+				DamageSystem.applyDamage(dummy, part, 20, root.Position, { knockback = 90, ragdollForce = 50 })
+			elseif part:GetAttribute("Destructible") then
+				DestructionSystem.tryDamage(part, 60, part.Position)
+			elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
+				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + ((part.Position - center).Unit + Vector3.new(0, 0.8, 0)) * 60
+			end
+		end
+	end
+end
+
+function ToolSystem.useTool(player, action, data)
+	local tool, toolName = getEquippedTool(player)
+	if not toolName then return end
+	data = data or {}
+
+	if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
+		if action == "grab" then
+			ToolSystem.grab(player, data.part, data.position)
+		elseif action == "release" then
+			ToolSystem.release(player, toolName == "GravityGun" and data.launch == true)
+		end
+	elseif toolName == "Freezer" then
+		if action == "activate" and Security.checkRate(player, "freeze", 3) then
+			local part = data.part
+			if typeof(part) == "Instance" and part:IsA("BasePart") and player.Character and player.Character.PrimaryPart
+				and (part.Position - player.Character.PrimaryPart.Position).Magnitude &lt; 60 then
+				freezePart(part, not part:GetAttribute("Frozen"))
+			end
+		end
+	elseif toolName == "Hammer" then
+		if action == "activate" then
+			hammerSmash(player)
+		end
+	elseif toolName == "Healer" then
+		if action == "activate" and Security.checkRate(player, "heal", 2) then
+			local model = data.model
+			if typeof(model) == "Instance" and model:IsA("Model") then
+				MedicalSystem.healTarget(player, model, data.limb)
+			end
+		end
+	elseif toolName == "Scanner" then
+		if action == "activate" then
+			local model = data.model
+			if typeof(model) == "Instance" and model:IsA("Model") then
+				Net.event("DummyUpdate"):FireClient(player, {
+					model = model,
+					data = DamageSystem.getLimbData(model),
+				})
+			end
+		end
+	elseif toolName == "MegaMagnet" then
+		if action == "toggle" then
+			magnetOn[player] = not magnetOn[player]
+			Util.playSound(player.Character and player.Character.PrimaryPart, GameConfig.SOUNDS.ping, 0.5, magnetOn[player] and 1.4 or 0.8)
+		end
+	end
+end
+
+local function magnetTick()
+	for player, active in pairs(magnetOn) do
+		if active then
+			local character = player.Character
+			local root = character and character.PrimaryPart
+			if root then
+				if getEquippedTool(player) then
+					local count = 0
+					for _, part in ipairs(workspace:GetPartBoundsInRadius(root.Position, 28)) do
+						if count &gt;= 30 then break end
+						if not part.Anchored and not part:GetAttribute("DebrisChunk") and not part:IsDescendantOf(character)
+							and not Util.findDummy(part) then
+							count = count + 1
+							local dir = (root.Position + Vector3.new(0, 4, 0) - part.Position)
+							if dir.Magnitude &gt; 4 then
+								part.AssemblyLinearVelocity = part.AssemblyLinearVelocity:Lerp(dir.Unit * 40, 0.3)
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+function ToolSystem.start()
+	task.spawn(function()
+		while true do
+			task.wait(0.12)
+			pcall(magnetTick)
+		end
+	end)
+end
+
+function ToolSystem.playerRemoved(player)
+	releaseGrab(player, false)
+	magnetOn[player] = nil
+end
+
+return ToolSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX37"><Properties><string name="Name">DamageSystem</string><ProtectedString name="Source">local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local RagdollUtil = require(ReplicatedStorage.Modules.RagdollUtil)
+local RagdollSystem = require(script.Parent.RagdollSystem)
+local Security = require(script.Parent.Security)
+
+local DamageSystem = {}
+
+local registered = {}
+local tracked = {}
+local heartbeatConn
+local detachLimbs = true
+
+local LIMB_MULT = {
+	Head = 2,
+	UpperTorso = 1, LowerTorso = 1,
+	UpperArm = 0.6, LowerArm = 0.6, Hand = 0.4,
+	UpperLeg = 0.7, LowerLeg = 0.7, Foot = 0.3,
+}
+
+local LIMB_PARENT = {
+	Head = "UpperTorso",
+	LeftUpperArm = "UpperTorso", LeftLowerArm = "LeftUpperArm", LeftHand = "LeftLowerArm",
+	RightUpperArm = "UpperTorso", RightLowerArm = "RightUpperArm", RightHand = "RightLowerArm",
+	LeftUpperLeg = "LowerTorso", LeftLowerLeg = "LeftUpperLeg", LeftFoot = "LeftLowerLeg",
+	RightUpperLeg = "LowerTorso", RightLowerLeg = "RightUpperLeg", RightFoot = "RightLowerLeg",
+}
+
+local function getLimbTable(model)
+	local limbs = model:FindFirstChild("LimbHealth")
+	if not limbs then
+		limbs = Instance.new("Folder")
+		limbs.Name = "LimbHealth"
+		limbs.Parent = model
+	end
+	return limbs
+end
+
+local function initLimb(model, limbName)
+	local limbs = getLimbTable(model)
+	local value = limbs:FindFirstChild(limbName)
+	if not value then
+		value = Instance.new("NumberValue")
+		value.Name = limbName
+		value.Value = model:GetAttribute("MaxLimbHealth") or 60
+		value.Parent = limbs
+	end
+	return value
+end
+
+function DamageSystem.register(model)
+	if not model or registered[model] then return end
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+	registered[model] = true
+	humanoid.BreakJointsOnDeath = false
+	humanoid.RequiresNeck = false
+	model:SetAttribute("BaseWalkSpeed", humanoid.WalkSpeed)
+	if not model.PrimaryPart then
+		model.PrimaryPart = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChildOfClass("Model") and model:FindFirstChildWhichIsA("BasePart")
+	end
+
+	humanoid.Died:Connect(function()
+		model:SetAttribute("DeathTime", os.clock())
+		RagdollSystem.ragdoll(model, true)
+		Util.playSound(model.PrimaryPart, GameConfig.SOUNDS.ouch, 0.8, 0.8 + math.random() * 0.4)
+		tracked[model] = nil
+		task.delay(25, function()
+			if model.Parent and model:GetAttribute("IsDummy") and model:FindFirstChildOfClass("Humanoid").Health &lt;= 0 then
+				DamageSystem.unregister(model)
+				model:Destroy()
+			end
+		end)
+	end)
+
+	if model:GetAttribute("IsDummy") and model.PrimaryPart then
+		pcall(function() model.PrimaryPart:SetNetworkOwner(nil) end)
+		tracked[model] = { lastVel = Vector3.zero, cooldown = 0 }
+	end
+end
+
+function DamageSystem.unregister(model)
+	registered[model] = nil
+	tracked[model] = nil
+end
+
+function DamageSystem.setDetachLimbs(enabled)
+	detachLimbs = enabled and true or false
+end
+
+local function findLimbPart(model, part)
+	local current = part
+	while current and current ~= workspace do
+		if current:IsA("BasePart") and current:GetAttribute("LimbName") then
+			return current
+		end
+		current = current.Parent
+	end
+	if model and model:FindFirstChild("Humanoid") then
+		if part and (part.Name == "Head" or part.Name == "Torso" or part.Name:find("Torso") or part.Name:find("Arm") or part.Name:find("Leg")) then
+			return part
+		end
+	end
+	return nil
+end
+
+local function recomputeWalkSpeed(model)
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	local base = model:GetAttribute("BaseWalkSpeed") or 0
+	if base &lt;= 0 then return end
+	local legs = { "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" }
+	local total, damaged = 0, 0
+	local limbs = model:FindFirstChild("LimbHealth")
+	for _, legName in ipairs(legs) do
+		total = total + 1
+		local value = limbs and limbs:FindFirstChild(legName)
+		local max = model:GetAttribute("MaxLimbHealth") or 60
+		if model:GetAttribute("Detached_" .. legName) or (value and value.Value &lt; max * 0.25) then
+			damaged = damaged + 1
+		end
+	end
+	local factor = 1 - (damaged / total) * 0.55
+	humanoid.WalkSpeed = base * factor
+	model:SetAttribute("Limping", damaged &gt; 0)
+end
+
+function DamageSystem.applyDamage(model, hitPart, amount, sourcePos, opts)
+	if not model or not model.Parent then return end
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health &lt;= 0 then return end
+	amount = math.max(0, amount)
+	if amount &lt;= 0 then return end
+	opts = opts or {}
+
+	local limbPart = findLimbPart(model, hitPart)
+	local limbName = limbPart and (limbPart:GetAttribute("LimbName") or limbPart.Name) or nil
+	local mult = (limbName and LIMB_MULT[limbName]) or 1
+	if limbName == "Head" and opts.headMult then
+		mult = opts.headMult
+	end
+
+	if limbName then
+		local value = initLimb(model, limbName)
+		value.Value = math.max(0, value.Value - amount * 0.8)
+		if detachLimbs and value.Value &lt;= 0 and LIMB_PARENT[limbName] and not model:GetAttribute("Detached_" .. limbName) then
+			RagdollUtil.detachLimb(model, limbName)
+			model:SetAttribute("Detached_" .. limbName, true)
+			Util.playSound(limbPart, GameConfig.SOUNDS.snap, 0.7, 0.9)
+			DamageSystem.broadcastFX(model, limbPart, amount * 1.4, "detach")
+			RagdollSystem.ragdoll(model, true)
+		elseif value.Value &lt; (model:GetAttribute("MaxLimbHealth") or 60) * 0.25 and not model:GetAttribute("Ragdolled") then
+			recomputeWalkSpeed(model)
+		end
+	end
+
+	humanoid:TakeDamage(amount * (opts.totalMult or 1))
+
+	local knockback = opts.knockback or 0
+	if knockback &gt; 0 and sourcePos then
+		local dir = (model:GetPivot().Position - sourcePos)
+		if dir.Magnitude &lt; 0.1 then dir = Vector3.new(0, 0, -1) end
+		if not model:GetAttribute("Ragdolled") and (knockback &gt;= (opts.ragdollForce or math.huge) or humanoid.Health - amount &lt;= 0) then
+			RagdollSystem.ragdoll(model, true)
+		end
+		RagdollSystem.applyKnockback(model, dir, knockback * (model:GetAttribute("IsDummy") and 1 or 0.5))
+	end
+
+	if opts.tracker then tracked[model] = nil end
+
+	DamageSystem.broadcastFX(model, limbPart, amount, limbName == "Head" and "head" or "hit")
+
+	if tracked[model] then
+		tracked[model].cooldown = 0.2
+	end
+end
+
+function DamageSystem.heal(model, amount, includeLimbs)
+	if not model or not model.Parent then return end
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+	if humanoid.Health &lt;= 0 then
+		if model:GetAttribute("DeathTime") and os.clock() - model:GetAttribute("DeathTime") &lt; 30 then
+			humanoid.Health = humanoid.MaxHealth * 0.5
+			RagdollSystem.unragdoll(model)
+		end
+		return
+	end
+	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + amount)
+	if includeLimbs then
+		local limbs = model:FindFirstChild("LimbHealth")
+		local max = model:GetAttribute("MaxLimbHealth") or 60
+		if limbs then
+			for _, value in ipairs(limbs:GetChildren()) do
+				if not model:GetAttribute("Detached_" .. value.Name) then
+					value.Value = math.min(max, value.Value + amount * 0.8)
+				end
+			end
+		end
+	end
+	DamageSystem.broadcastFX(model, model.PrimaryPart, -amount, "heal")
+	recomputeWalkSpeed(model)
+end
+
+function DamageSystem.reattachLimb(model, limbName)
+	if not model or not limbName then return false end
+	if not model:GetAttribute("Detached_" .. limbName) then return false end
+	local parentName = LIMB_PARENT[limbName]
+	local c0 = model:GetAttribute("MotorC0_" .. limbName)
+	local c1 = model:GetAttribute("MotorC1_" .. limbName)
+	if not c0 then
+		c0 = CFrame.new()
+		c1 = CFrame.new()
+	end
+	local ok = RagdollUtil.reattachLimb(model, limbName, c0, c1, parentName)
+	if ok then
+		model:SetAttribute("Detached_" .. limbName, false)
+		local limbs = getLimbTable(model)
+		local value = limbs:FindFirstChild(limbName)
+		if value then value.Value = (model:GetAttribute("MaxLimbHealth") or 60) * 0.5 end
+		recomputeWalkSpeed(model)
+		RagdollSystem.ragdoll(model, true)
+		task.delay(0.5, function() RagdollSystem.unragdoll(model) end)
+	end
+	return ok
+end
+
+function DamageSystem.broadcastFX(model, part, amount, kind)
+	local pos = part and part.Position or (model and model:GetPivot().Position)
+	if not pos then return end
+	Net.event("DamageFX"):FireAllClients({
+		model = model,
+		part = part,
+		position = pos,
+		amount = amount,
+		kind = kind or "hit",
+	})
+end
+
+function DamageSystem.explode(position, radius, damage, sourcePlayer)
+	for _, model in ipairs(workspace:GetDescendants()) do
+		if registered[model] and model.PrimaryPart then
+			local dist = (model.PrimaryPart.Position - position).Magnitude
+			if dist &lt; radius then
+				local falloff = 1 - dist / radius
+				DamageSystem.applyDamage(model, model.PrimaryPart, damage * falloff, position, {
+					knockback = 60 * falloff,
+					ragdollForce = 40,
+					tracker = false,
+				})
+			end
+		end
+	end
+end
+
+local function impactTick(dt)
+	for model, state in pairs(tracked) do
+		if not model.Parent then
+			tracked[model] = nil
+		else
+			local root = model.PrimaryPart
+			if root then
+				local vel = root.AssemblyLinearVelocity
+				local delta = (vel - state.lastVel).Magnitude
+				state.lastVel = vel
+				if state.cooldown &gt; 0 then
+					state.cooldown = state.cooldown - dt
+				elseif delta &gt; GameConfig.IMPACT_DAMAGE_THRESHOLD then
+					local amount = (delta - GameConfig.IMPACT_DAMAGE_THRESHOLD) * GameConfig.IMPACT_DAMAGE_SCALE
+					DamageSystem.applyDamage(model, root, math.min(amount, 60), nil, { knockback = 0 })
+					Util.playSound(root, GameConfig.SOUNDS.impact, 0.6, 0.8 + math.random() * 0.4)
+					state.cooldown = 0.35
+				end
+			end
+		end
+	end
+end
+
+function DamageSystem.start()
+	heartbeatConn = RunService.Heartbeat:Connect(function(dt)
+		impactTick(dt)
+	end)
+end
+
+function DamageSystem.getLimbData(model)
+	local out = {}
+	if not model then return out end
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	out.Health = humanoid and humanoid.Health or 0
+	out.MaxHealth = humanoid and humanoid.MaxHealth or 100
+	out.Ragdolled = model:GetAttribute("Ragdolled") or false
+	out.Limbs = {}
+	local max = model:GetAttribute("MaxLimbHealth") or 60
+	for limbName, mult in pairs(LIMB_MULT) do
+		local value = getLimbTable(model):FindFirstChild(limbName)
+		local detached = model:GetAttribute("Detached_" .. limbName) == true
+		out.Limbs[limbName] = {
+			health = value and value.Value or max,
+			max = max,
+			detached = detached,
+			mult = mult,
+		}
+	end
+	return out
+end
+
+function DamageSystem.isRegistered(model)
+	return registered[model] == true
+end
+
+return DamageSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX38"><Properties><string name="Name">SpawnSystem</string><ProtectedString name="Source">local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local NPCConfig = require(ReplicatedStorage.Config.NPCConfig)
+local Security = require(script.Parent.Security)
+local DamageSystem = require(script.Parent.DamageSystem)
+
+local SpawnSystem = {}
+
+local spawnedFolder
+local ownership = {}
+local permissions = GameConfig.PERMISSION_DEFAULTS
+
+local PLACEABLE_PROPS = { "Crate", "Barrel", "Boulder", "Wall", "GlassPane", "TowerBlock", "Trampoline", "Ramp" }
+
+function SpawnSystem.init()
+	spawnedFolder = workspace:FindFirstChild("SpawnedObjects")
+	if not spawnedFolder then
+		spawnedFolder = Instance.new("Folder")
+		spawnedFolder.Name = "SpawnedObjects"
+		spawnedFolder.Parent = workspace
+	end
+end
+
+function SpawnSystem.setPermissions(perms)
+	for key, value in pairs(perms) do
+		permissions[key] = value and true or false
+	end
+	Net.event("PermissionState"):FireAllClients(permissions)
+end
+
+function SpawnSystem.getPermissions()
+	return permissions
+end
+
+local function canSpawn(player, category)
+	if Security.isPrivateServerOwner(player) then return true end
+	if category == "prop" then return permissions.AllowSpawning end
+	if category == "vehicle" then return permissions.AllowVehicles end
+	if category == "objectControl" then return permissions.AllowObjectControl end
+	return permissions.AllowSpawning
+end
+
+local function groundPosition(position)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { spawnedFolder, workspace:FindFirstChild("NPCs") or spawnedFolder }
+	local result = workspace:Raycast(position + Vector3.new(0, 50, 0), Vector3.new(0, -200, 0), params)
+	if result then
+		return result.Position
+	end
+	return position
+end
+
+local function registerOwnership(player, model)
+	ownership[player] = ownership[player] or {}
+	table.insert(ownership[player], model)
+	model:SetAttribute("OwnerId", player.UserId)
+	while #ownership[player] &gt; GameConfig.MAX_OBJECTS_PER_PLAYER do
+		local oldest = table.remove(ownership[player], 1)
+		if oldest and oldest.Parent then
+			DamageSystem.unregister(oldest)
+			oldest:Destroy()
+		end
+	end
+end
+
+local function countPlayerObjects(player)
+	local count = 0
+	for _, model in ipairs(ownership[player] or {}) do
+		if model.Parent then count = count + 1 end
+	end
+	return count
+end
+
+function SpawnSystem.spawnDummy(player, typeId, position)
+	if not canSpawn(player, "dummy") then return nil end
+	if not Security.checkRate(player, "spawn", 2) then return nil end
+	local cfg = NPCConfig.TYPES[typeId]
+	if not cfg then return nil end
+	if not Security.validPosition(position) then return nil end
+	local character = player.Character
+	local origin = character and character:GetPivot().Position
+	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
+	if countPlayerObjects(player) &gt;= GameConfig.MAX_OBJECTS_PER_PLAYER then return nil end
+
+	local model = ModelBuilder.buildDummy({
+		Name = cfg.Name,
+		TypeId = typeId,
+		Scale = cfg.Scale,
+		WalkSpeed = cfg.WalkSpeed,
+		Health = cfg.Health,
+		BodyColor = cfg.BodyColor,
+		ShirtColor = cfg.ShirtColor,
+		HeadColor = cfg.HeadColor,
+		Metal = cfg.Metal,
+	}, groundPosition(position))
+	model.Parent = spawnedFolder
+	DamageSystem.register(model)
+	registerOwnership(player, model)
+	return model
+end
+
+function SpawnSystem.spawnCreature(player, kind, position)
+	if not canSpawn(player, "dummy") then return nil end
+	if not Security.checkRate(player, "spawn", 2) then return nil end
+	if not NPCConfig.CREATURES[kind] then return nil end
+	if not Security.validPosition(position) then return nil end
+	local character = player.Character
+	local origin = character and character:GetPivot().Position
+	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
+
+	local model = ModelBuilder.buildCreature(kind, groundPosition(position))
+	model.Parent = spawnedFolder
+	DamageSystem.register(model)
+	registerOwnership(player, model)
+	return model
+end
+
+function SpawnSystem.spawnProp(player, propName, position)
+	if not canSpawn(player, "prop") then return nil end
+	if not Security.checkRate(player, "spawn", 4) then return nil end
+	if not table.find(PLACEABLE_PROPS, propName) then return nil end
+	if not Security.validPosition(position) then return nil end
+	local character = player.Character
+	local origin = character and character:GetPivot().Position
+	if not origin or (position - origin).Magnitude &gt; 80 then return nil end
+	if countPlayerObjects(player) &gt;= GameConfig.MAX_OBJECTS_PER_PLAYER then return nil end
+
+	local model = ModelBuilder.buildProp(propName, groundPosition(position))
+	if not model then return nil end
+	model.Parent = spawnedFolder
+	registerOwnership(player, model)
+	return model
+end
+
+function SpawnSystem.getFolder()
+	return spawnedFolder
+end
+
+function SpawnSystem.cleanupPlayer(player)
+	for _, model in ipairs(ownership[player] or {}) do
+		if model.Parent then
+			DamageSystem.unregister(model)
+			model:Destroy()
+		end
+	end
+	ownership[player] = nil
+end
+
+function SpawnSystem.clearAll()
+	for _, model in ipairs(spawnedFolder:GetChildren()) do
+		DamageSystem.unregister(model)
+		model:Destroy()
+	end
+	ownership = {}
+end
+
+return SpawnSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX39"><Properties><string name="Name">DestructionSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+
+local DestructionSystem = {}
+
+local debrisCount = 0
+local debrisFolder
+
+local CHUNK_COLORS = {
+	GlassPane = { Color3.fromRGB(180, 220, 240) },
+	TowerBlock = { Color3.fromRGB(210, 150, 100), Color3.fromRGB(230, 170, 120) },
+	Wall = { Color3.fromRGB(170, 90, 70), Color3.fromRGB(140, 70, 55) },
+	Crate = { Color3.fromRGB(170, 130, 80) },
+	Barrel = { Color3.fromRGB(200, 60, 50) },
+	Boulder = { Color3.fromRGB(130, 130, 135) },
+}
+
+local function spawnChunk(sourcePart, hitPos)
+	if debrisCount &gt;= GameConfig.MAX_DEBRIS then return end
+	debrisCount = debrisCount + 1
+	local kind = sourcePart:GetAttribute("PropKind") or "Generic"
+	local colors = CHUNK_COLORS[kind] or { sourcePart.Color }
+	local size = sourcePart.Size / 3
+	local chunk = Instance.new("Part")
+	chunk.Size = Vector3.new(
+		math.max(0.4, size.X * (0.5 + math.random() * 0.7)),
+		math.max(0.4, size.Y * (0.5 + math.random() * 0.7)),
+		math.max(0.4, size.Z * (0.5 + math.random() * 0.7))
+	)
+	chunk.Color = colors[math.random(1, #colors)]
+	chunk.Material = sourcePart.Material
+	chunk.Transparency = math.max(0, sourcePart.Transparency + 0.1)
+	chunk.CFrame = sourcePart.CFrame * CFrame.new(
+		(math.random() - 0.5) * sourcePart.Size.X,
+		(math.random() - 0.5) * sourcePart.Size.Y,
+		(math.random() - 0.5) * sourcePart.Size.Z
+	)
+	chunk.CanCollide = true
+	chunk:SetAttribute("DebrisChunk", true)
+	chunk.Parent = debrisFolder
+	chunk.AssemblyLinearVelocity = ((chunk.Position - hitPos).Unit + Vector3.new(0, 1.2, 0)) * (8 + math.random() * 14)
+	chunk.AssemblyAngularVelocity = Vector3.new(math.random(-8, 8), math.random(-8, 8), math.random(-8, 8))
+	Debris:AddItem(chunk, GameConfig.DEBRIS_LIFETIME)
+	task.delay(GameConfig.DEBRIS_LIFETIME, function()
+		debrisCount = math.max(0, debrisCount - 1)
+	end)
+end
+
+function DestructionSystem.init()
+	debrisFolder = workspace:FindFirstChild("SpawnedDebris")
+	if not debrisFolder then
+		debrisFolder = Instance.new("Folder")
+		debrisFolder.Name = "SpawnedDebris"
+		debrisFolder.Parent = workspace
+	end
+end
+
+function DestructionSystem.tryDamage(part, damage, hitPos)
+	if not part or not part.Parent then return false end
+	if not part:GetAttribute("Destructible") then return false end
+	local health = part:GetAttribute("Health") or 40
+	health = health - damage
+	part:SetAttribute("Health", health)
+	if health &gt; 0 then
+		Util.playSound(part, GameConfig.SOUNDS.impact, 0.4, 1.1)
+		return false
+	end
+
+	local kind = part:GetAttribute("PropKind") or "Generic"
+	local pos = hitPos or part.Position
+	local chunks = part:GetAttribute("DebrisChunks") or 8
+	local explode = kind == "Barrel"
+
+	Net.event("DamageFX"):FireAllClients({
+		position = pos,
+		amount = 0,
+		kind = "break",
+		color = part.Color,
+	})
+
+	for i = 1, chunks do
+		spawnChunk(part, pos)
+	end
+	Util.playSound(part, kind == "GlassPane" and GameConfig.SOUNDS.splat or GameConfig.SOUNDS.snap, 0.9, 0.9 + math.random() * 0.3)
+
+	if explode then
+		Net.event("WeaponFX"):FireAllClients({ fxType = "explosion", position = pos, radius = 14, color = Color3.fromRGB(255, 140, 60) })
+		DestructionSystem.blast(pos, 14, 45)
+	end
+
+	local parentModel = part:FindFirstAncestorOfClass("Model")
+	part:Destroy()
+	return true
+end
+
+function DestructionSystem.blast(position, radius, damage)
+	for _, part in ipairs(workspace:GetPartBoundsInRadius(position, radius)) do
+		if part:GetAttribute("Destructible") then
+			local dist = (part.Position - position).Magnitude
+			if dist &lt; radius then
+				DestructionSystem.tryDamage(part, damage * (1 - dist / radius), position)
+			end
+		elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
+			local dist = math.max(1, (part.Position - position).Magnitude)
+			if dist &lt; radius then
+				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + ((part.Position - position).Unit + Vector3.new(0, 0.5, 0)) * (40 * (1 - dist / radius))
+			end
+		end
+	end
+end
+
+return DestructionSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX40"><Properties><string name="Name">MedicalSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local Security = require(script.Parent.Security)
+local DamageSystem = require(script.Parent.DamageSystem)
+local RagdollSystem = require(script.Parent.RagdollSystem)
+
+local MedicalSystem = {}
+
+local medkitsFolder
+
+function MedicalSystem.init()
+	medkitsFolder = workspace:FindFirstChild("SpawnedObjects") or Instance.new("Folder")
+end
+
+function MedicalSystem.healTarget(player, model, limbName)
+	if not Security.checkRate(player, "heal", 2) then return end
+	local character = player.Character
+	if not character or not character.PrimaryPart then return end
+	if typeof(model) ~= "Instance" or not model:IsA("Model") then return end
+	local root = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart")
+	if not root then return end
+	if (root.Position - character.PrimaryPart.Position).Magnitude &gt; 30 then return end
+
+	if model:GetAttribute("Detached_" .. tostring(limbName)) then
+		DamageSystem.reattachLimb(model, limbName)
+		Net.event("Notify"):FireClient(player, { text = "Limb reattached: " .. tostring(limbName), color = Color3.fromRGB(110, 255, 130) })
+	else
+		DamageSystem.heal(model, 35, true)
+	end
+	Util.playSound(root, GameConfig.SOUNDS.ping, 0.5, 1.5)
+	Net.event("ToolFX"):FireAllClients({ fxType = "heal", position = root.Position, color = Color3.fromRGB(110, 255, 130) })
+end
+
+function MedicalSystem.revive(player, model)
+	if not Security.checkRate(player, "revive", 1) then return end
+	if typeof(model) ~= "Instance" or not model:IsA("Model") then return end
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health &gt; 0 then
+		Net.event("Notify"):FireClient(player, { text = "Target is not down.", color = Color3.fromRGB(255, 200, 90) })
+		return
+	end
+	local deathTime = model:GetAttribute("DeathTime")
+	if not deathTime or os.clock() - deathTime &gt; 30 then
+		Net.event("Notify"):FireClient(player, { text = "Too late to revive.", color = Color3.fromRGB(255, 90, 90) })
+		return
+	end
+	humanoid.Health = humanoid.MaxHealth * 0.6
+	for _, limbName in ipairs({ "LeftLowerLeg", "RightLowerLeg", "LeftLowerArm", "RightLowerArm" }) do
+		if model:GetAttribute("Detached_" .. limbName) then
+			DamageSystem.reattachLimb(model, limbName)
+		end
+	end
+	RagdollSystem.unragdoll(model)
+	Util.playSound(model.PrimaryPart, GameConfig.SOUNDS.ping, 0.6, 1.2)
+	Net.event("ToolFX"):FireAllClients({ fxType = "heal", position = model:GetPivot().Position, color = Color3.fromRGB(110, 255, 130) })
+end
+
+function MedicalSystem.spawnMedkit(player, position)
+	if not Security.checkRate(player, "medkit", 2) then return end
+	if typeof(position) ~= "Vector3" then return end
+	local character = player.Character
+	local origin = character and character:GetPivot().Position
+	if not origin or (position - origin).Magnitude &gt; 60 then return end
+
+	local kit = Instance.new("Part")
+	kit.Name = "Medkit"
+	kit.Size = Vector3.new(2, 1.2, 1.6)
+	kit.Color = Color3.fromRGB(240, 240, 245)
+	kit.Material = Enum.Material.SmoothPlastic
+	kit.CFrame = CFrame.new(position + Vector3.new(0, 2, 0))
+	kit.Parent = medkitsFolder
+
+	local cross = Instance.new("Part")
+	cross.Size = Vector3.new(1.4, 0.3, 0.3)
+	cross.Color = Color3.fromRGB(230, 60, 60)
+	cross.Material = Enum.Material.Neon
+	cross.CanCollide = false
+	cross.CFrame = kit.CFrame * CFrame.new(0, 0.6, 0)
+	cross.Parent = kit
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = kit
+	weld.Part1 = cross
+	weld.Parent = cross
+	local cross2 = cross:Clone()
+	cross2.Size = Vector3.new(0.3, 0.3, 1.4)
+	cross2.CFrame = kit.CFrame * CFrame.new(0, 0.6, 0)
+	cross2.Parent = kit
+	local weld2 = Instance.new("WeldConstraint")
+	weld2.Part0 = kit
+	weld2.Part1 = cross2
+	weld2.Parent = cross2
+
+	local claimed = false
+	kit.Touched:Connect(function(hit)
+		if claimed then return end
+		local model = Util.findDummy(hit)
+		if model then
+			local humanoid = model:FindFirstChildOfClass("Humanoid")
+			if humanoid and humanoid.Health &gt; 0 and humanoid.Health &lt; humanoid.MaxHealth then
+				claimed = true
+				DamageSystem.heal(model, 50, true)
+				Util.playSound(kit, GameConfig.SOUNDS.ping, 0.6, 1.6)
+				kit:Destroy()
+			end
+		end
+	end)
+	Debris:AddItem(kit, 120)
+end
+
+return MedicalSystem
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX41"><Properties><string name="Name">VehicleSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Net = require(ReplicatedStorage.Modules.Net)
@@ -3809,7 +3696,7 @@ end
 VehicleSystem.VEHICLE_KINDS = VEHICLE_KINDS
 
 return VehicleSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX22"><Properties><string name="Name">EventSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX42"><Properties><string name="Name">EventSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -4093,7 +3980,9 @@ handlers.SandStorm = function(event)
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	particles.Parent = storm
-	Lighting.Brightness = math.max(0.6, Lighting.Brightness - 0.8)
+	pcall(function()
+		Lighting.Brightness = math.max(0.6, Lighting.Brightness - 0.8)
+	end)
 	event.lightingChanged = true
 
 	local wind = Vector3.new(24 + intensity * 8, 0, math.random(-6, 6))
@@ -4178,7 +4067,9 @@ function EventSystem.stop(eventId)
 	activeEvents[eventId] = nil
 	if event.conn then event.conn:Disconnect() end
 	if event.lightingChanged then
-		Lighting.Brightness = 3
+		pcall(function()
+			Lighting.Brightness = 3
+		end)
 	end
 	if eventId == "GravityAnomaly" and event.oldGravity then
 		workspace.Gravity = event.oldGravity
@@ -4215,125 +4106,220 @@ function EventSystem.init(folder)
 end
 
 return EventSystem
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX23"><Properties><string name="Name">SettingsService</string><ProtectedString name="Source">local Players = game:GetService("Players")
-local Lighting = game:GetService("Lighting")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX43"><Properties><string name="Name">WeaponSystem</string><ProtectedString name="Source">local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Net = require(ReplicatedStorage.Modules.Net)
+local Util = require(ReplicatedStorage.Modules.Util)
+local ModelBuilder = require(ReplicatedStorage.Modules.ModelBuilder)
+local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
 local Security = require(script.Parent.Security)
-local SpawnSystem = require(script.Parent.SpawnSystem)
+local DamageSystem = require(script.Parent.DamageSystem)
+local RagdollSystem = require(script.Parent.RagdollSystem)
+local DestructionSystem = require(script.Parent.DestructionSystem)
 
-local SettingsService = {}
+local WeaponSystem = {}
 
-local permissions = {
-	AllowSpawning = true,
-	AllowEvents = true,
-	AllowVehicles = true,
-	AllowObjectControl = true,
-}
+local cooldowns = {}
+local weaponFolder
 
-local playerSettings = {}
-
-local function getSettings(player)
-	if not playerSettings[player] then
-		playerSettings[player] = {
-			BloodEffects = true,
-			ScreenShake = true,
-			Quality = "High",
-		}
+local function getEquippedWeapon(player)
+	local character = player.Character
+	if not character then return nil end
+	for _, item in ipairs(character:GetChildren()) do
+		if item:IsA("Tool") and item:GetAttribute("WeaponName") then
+			return item, item:GetAttribute("WeaponName")
+		end
 	end
-	return playerSettings[player]
+	return nil
 end
 
-function SettingsService.getPermissions()
-	return permissions
+function WeaponSystem.equip(player, weaponName)
+	if not Security.validString(weaponName, 40) then return false end
+	if not Security.checkRate(player, "equip", 5) then return false end
+	local cfg = WeaponConfig.WEAPONS[weaponName]
+	if not cfg then return false end
+	local character = player.Character
+	if not character then return false end
+
+	for _, item in ipairs(character:GetChildren()) do
+		if item:IsA("Tool") and (item:GetAttribute("WeaponName") or item:GetAttribute("ToolName")) then
+			item:Destroy()
+		end
+	end
+	local tool = ModelBuilder.buildWeaponTool(weaponName)
+	tool.Parent = character
+	Util.playSound(tool:FindFirstChild("Handle"), GameConfig.SOUNDS.ping, 0.4, 1.2)
+	return true
 end
 
-function SettingsService.updatePermission(player, key, value)
-	if not Security.isPrivateServerOwner(player) then
-		Net.event("Notify"):FireClient(player, { text = "Only the private server owner can change permissions.", color = Color3.fromRGB(255, 90, 90) })
-		return
-	end
-	if permissions[key] == nil then return end
-	permissions[key] = value and true or false
-	SpawnSystem.setPermissions(permissions)
+local function findTargetModel(part)
+	return Util.findDummy(part)
 end
 
-function SettingsService.updateSetting(player, key, value)
-	local settings = getSettings(player)
-	if key == "BloodEffects" then
-		settings.BloodEffects = value and true or false
-	elseif key == "ScreenShake" then
-		settings.ScreenShake = value and true or false
-	elseif key == "Quality" then
-		settings.Quality = tostring(value)
+local function rayHit(player, cfg, origin, direction, weaponName)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { player.Character, weaponFolder }
+	local exclude = workspace:FindFirstChild("SpawnedDebris")
+	if exclude then table.insert(params.FilterDescendantsInstances, exclude) end
+
+	local result = workspace:Raycast(origin, direction * cfg.Range, params)
+	local endPoint = result and result.Position or (origin + direction * cfg.Range)
+
+	if result then
+		local part = result.Instance
+		local dummy = findTargetModel(part)
+		if dummy then
+			local headMult = cfg.HeadMult or 1
+			DamageSystem.applyDamage(dummy, part, cfg.Damage, origin, {
+				knockback = cfg.Knockback or 0,
+				ragdollForce = cfg.RagdollForce or 50,
+				headMult = headMult,
+			})
+		else
+			DestructionSystem.tryDamage(part, cfg.Damage, result.Position)
+			if not part.Anchored then
+				part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + direction * ((cfg.Knockback or 10) * 0.2)
+			end
+		end
 	end
-	Net.event("PermissionState"):FireClient(player, {
-		settings = settings,
-		permissions = permissions,
+
+	Net.event("WeaponFX"):FireAllClients({
+		fxType = cfg.BeamColor and "beam" or "bullet",
+		from = origin,
+		to = endPoint,
+		color = cfg.BeamColor or Color3.fromRGB(255, 220, 150),
+		width = weaponName == "Railgun" and 0.6 or 0.15,
 	})
+	Util.playSound(player.Character and player.Character.PrimaryPart or workspace.Terrain, GameConfig.SOUNDS.swoosh, 0.5, weaponName == "SniperRifle" and 0.8 or 1.2)
+	return result
 end
 
-function SettingsService.getSettings(player)
-	return getSettings(player)
+local function launchProjectile(player, cfg, origin, direction, weaponName)
+	local projectile = Instance.new("Part")
+	projectile.Shape = Enum.PartType.Ball
+	projectile.Size = Vector3.new(1.2, 1.2, 1.2)
+	projectile.Color = cfg.BeamColor or Color3.fromRGB(180, 100, 255)
+	projectile.Material = Enum.Material.Neon
+	projectile.CanCollide = false
+	projectile.CFrame = CFrame.new(origin)
+	projectile.Parent = weaponFolder
+	projectile.AssemblyLinearVelocity = direction * (cfg.ProjectileSpeed or 140)
+
+	local light = Instance.new("PointLight")
+	light.Color = projectile.Color
+	light.Range = 12
+	light.Parent = projectile
+
+	local traveled = 0
+	local step
+	step = projectile.Touched:Connect(function(hit)
+		if hit:IsDescendantOf(player.Character or projectile) then return end
+		step:Disconnect()
+		local pos = projectile.Position
+		projectile:Destroy()
+		Net.event("WeaponFX"):FireAllClients({
+			fxType = "explosion",
+			position = pos,
+			radius = cfg.BlastRadius or 20,
+			color = cfg.BeamColor or Color3.fromRGB(180, 100, 255),
+		})
+		Util.playSound(workspace.Terrain, GameConfig.SOUNDS.boom, 1, 0.9)
+		DestructionSystem.blast(pos, cfg.BlastRadius or 20, cfg.Damage)
+		DamageSystem.explode(pos, cfg.BlastRadius or 20, cfg.Damage, player)
+	end)
+	Debris:AddItem(projectile, 4)
 end
 
-function SettingsService.playerRemoved(player)
-	playerSettings[player] = nil
-end
+function WeaponSystem.fire(player, origin, direction)
+	local tool, weaponName = getEquippedWeapon(player)
+	if not weaponName then return end
+	if not Security.checkRate(player, "fire_" .. weaponName, 20) then return end
+	local cfg = WeaponConfig.WEAPONS[weaponName]
+	if not cfg or cfg.Class == "Melee" then return end
+	if not Security.validPosition(origin) or not Security.validPosition(direction, Vector3.zero, 2) then return end
 
-return SettingsService
-</ProtectedString></Properties></Item></Item></Item></Item><Item class="StarterPlayer" referent="RBX32"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX31"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX26"><Properties><string name="Name">ClientMain.client</string><ProtectedString name="Source">local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
+	local character = player.Character
+	local head = character and character:FindFirstChild("Head")
+	if not head or not character.PrimaryPart then return end
+	if (origin - head.Position).Magnitude &gt; 12 then return end
 
-local Net = require(ReplicatedStorage.Modules.Net)
-local UIController = require(script.Parent.UIController)
-local EffectsClient = require(script.Parent.EffectsClient)
-local InputController = require(script.Parent.InputController)
-local RagdollClient = require(script.Parent.RagdollClient)
+	local now = os.clock()
+	local last = cooldowns[player] or 0
+	if now - last &lt; cfg.Cooldown then return end
+	cooldowns[player] = now
 
-local player = Players.LocalPlayer
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "RagdollSandboxUI"
-gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-gui.Parent = player:WaitForChild("PlayerGui")
-
-UIController.init(gui)
-
-Net.event("Notify").OnClientEvent:Connect(function(data)
-	UIController.notify(data.text, data.color)
-end)
-
-Net.event("EventState").OnClientEvent:Connect(function(data)
-	UIController.setEventState(data)
-end)
-
-Net.event("PermissionState").OnClientEvent:Connect(function(data)
-	UIController.setPermissionsState(data)
-	if data.settings then
-		EffectsClient.setSettings(data.settings)
+	local dir = direction.Magnitude &gt; 0 and direction.Unit or Vector3.new(0, 0, -1)
+	if cfg.Class == "Launcher" then
+		launchProjectile(player, cfg, origin + dir * 2, dir, weaponName)
+	else
+		rayHit(player, cfg, origin, dir, weaponName)
+		if cfg.Pierce then
+			local second = rayHit(player, cfg, origin + dir * (cfg.Range * 0.5), dir, weaponName)
+		end
 	end
-end)
+end
 
-Net.event("DummyUpdate").OnClientEvent:Connect(function(data)
-	if data and data.model then
-		UIController.showScan(data.data, data.model.Name)
+function WeaponSystem.melee(player)
+	local tool, weaponName = getEquippedWeapon(player)
+	if not weaponName then return end
+	local cfg = WeaponConfig.WEAPONS[weaponName]
+	if not cfg or cfg.Class ~= "Melee" then return end
+	if not Security.checkRate(player, "melee", 5) then return end
+
+	local now = os.clock()
+	local last = cooldowns[player] or 0
+	if now - last &lt; cfg.Cooldown then return end
+	cooldowns[player] = now
+
+	local character = player.Character
+	if not character or not character.PrimaryPart then return end
+	local rootPos = character.PrimaryPart.Position
+	local look = character.PrimaryPart.CFrame.LookVector
+	local center = rootPos + look * (cfg.Range * 0.5)
+
+	local hitParts = workspace:GetPartBoundsInBox(CFrame.new(center, center + look), Vector3.new(cfg.Range, 6, cfg.Range))
+	local damaged = {}
+	for _, part in ipairs(hitParts) do
+		local dummy = findTargetModel(part)
+		if dummy and not damaged[dummy] and dummy ~= character then
+			damaged[dummy] = true
+			DamageSystem.applyDamage(dummy, part, cfg.Damage, rootPos, {
+				knockback = cfg.Knockback,
+				ragdollForce = cfg.RagdollForce,
+			})
+		elseif not part.Anchored and not part:GetAttribute("DebrisChunk") then
+			part.AssemblyLinearVelocity = part.AssemblyLinearVelocity + look * (cfg.Knockback * 0.15) + Vector3.new(0, 8, 0)
+		elseif part:GetAttribute("Destructible") then
+			DestructionSystem.tryDamage(part, cfg.Damage, part.Position)
+		end
 	end
-end)
 
-Net.event("MapChanged").OnClientEvent:Connect(function(mapName)
-	UIController.notify("Map loaded: " .. tostring(mapName))
-end)
+	Net.event("WeaponFX"):FireAllClients({
+		fxType = "slash",
+		from = center,
+		color = cfg.BladeColor or Color3.fromRGB(255, 255, 255),
+	})
+	Util.playSound(character.PrimaryPart, GameConfig.SOUNDS.swoosh, 0.7, 1.1)
+end
 
-EffectsClient.start()
-InputController.start()
-RagdollClient.start()
+function WeaponSystem.getEquippedWeapon(player)
+	return getEquippedWeapon(player)
+end
 
-print("[ClientMain] Ragdoll Sandbox client ready")
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX27"><Properties><string name="Name">UIController</string><ProtectedString name="Source">local Players = game:GetService("Players")
+function WeaponSystem.init()
+	weaponFolder = workspace:FindFirstChild("Projectiles")
+	if not weaponFolder then
+		weaponFolder = Instance.new("Folder")
+		weaponFolder.Name = "Projectiles"
+		weaponFolder.Parent = workspace
+	end
+end
+
+return WeaponSystem
+</ProtectedString></Properties></Item></Item></Item>
+<Item class="StarterPlayer" referent="RBX52"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX45"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX46"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Script" referent="RBX47"><Properties><string name="Name">UIController</string><ProtectedString name="Source">local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -5003,7 +4989,248 @@ function UIController.isMenuOpen()
 end
 
 return UIController
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX28"><Properties><string name="Name">EffectsClient</string><ProtectedString name="Source">local Players = game:GetService("Players")
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX48"><Properties><string name="Name">RagdollClient</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+local RagdollClient = {}
+
+local function watchCharacter(character)
+	local humanoid = character:WaitForChild("Humanoid", 10)
+	if not humanoid then return end
+	humanoid.BreakJointsOnDeath = false
+	humanoid.RequiresNeck = false
+
+	local lastState = nil
+	RunService.Heartbeat:Connect(function()
+		local ragdolled = character:GetAttribute("Ragdolled")
+		if ragdolled == lastState then return end
+		lastState = ragdolled
+		if ragdolled then
+			humanoid.PlatformStand = true
+			humanoid.AutoRotate = false
+			pcall(function()
+				humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+				humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+			end)
+		else
+			humanoid.PlatformStand = false
+			humanoid.AutoRotate = true
+			pcall(function()
+				humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+				humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+			end)
+		end
+	end)
+end
+
+function RagdollClient.start()
+	if player.Character then
+		watchCharacter(player.Character)
+	end
+	player.CharacterAdded:Connect(watchCharacter)
+end
+
+return RagdollClient
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX49"><Properties><string name="Name">InputController</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Net = require(ReplicatedStorage.Modules.Net)
+local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
+
+local InputController = {}
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+local firing = false
+local grabbing = false
+local grabbedPart = nil
+local lastFire = 0
+
+local function currentWeapon()
+	local char = player.Character
+	if not char then return nil end
+	for _, item in ipairs(char:GetChildren()) do
+		if item:IsA("Tool") and item:GetAttribute("WeaponName") then
+			return item, item:GetAttribute("WeaponName")
+		end
+	end
+	return nil
+end
+
+local function currentTool()
+	local char = player.Character
+	if not char then return nil end
+	for _, item in ipairs(char:GetChildren()) do
+		if item:IsA("Tool") and item:GetAttribute("ToolName") then
+			return item, item:GetAttribute("ToolName")
+		end
+	end
+	return nil
+end
+
+local function muzzleOrigin()
+	local char = player.Character
+	local head = char and char:FindFirstChild("Head")
+	local weapon, name = currentWeapon()
+	if weapon then
+		local handle = weapon:FindFirstChild("Handle")
+		local muzzle = handle and handle:FindFirstChild("Muzzle")
+		if muzzle then
+			return muzzle.WorldPosition
+		end
+	end
+	return head and head.Position or (char and char:GetPivot().Position)
+end
+
+local function aimRay()
+	local origin = muzzleOrigin()
+	local direction = (mouse.Hit.Position - origin)
+	if direction.Magnitude &lt; 1 then
+		direction = workspace.CurrentCamera.CFrame.LookVector
+	end
+	return origin, direction.Unit
+end
+
+local function fireOnce()
+	local weapon, name = currentWeapon()
+	if not name then return end
+	local cfg = WeaponConfig.WEAPONS[name]
+	if not cfg then return end
+	local now = os.clock()
+	if now - lastFire &lt; cfg.Cooldown * 0.95 then return end
+	lastFire = now
+	if cfg.Class == "Melee" then
+		Net.event("MeleeSwing"):FireServer()
+	else
+		local origin, direction = aimRay()
+		Net.event("FireWeapon"):FireServer(origin, direction)
+	end
+end
+
+local function targetPartFromMouse()
+	local unitRay = workspace.CurrentCamera:ScreenPointToRay(mouse.X, mouse.Y)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { player.Character }
+	local result = workspace:Raycast(unitRay.Origin, unitRay.Direction * 120, params)
+	if result then
+		return result.Instance, result.Position
+	end
+	return nil, nil
+end
+
+local function hookTool(tool)
+	local toolName = tool:GetAttribute("ToolName")
+	if not toolName then return end
+	tool.Activated:Connect(function()
+		if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
+			local part, pos = targetPartFromMouse()
+			if part then
+				grabbing = true
+				grabbedPart = part
+				Net.event("ToolAction"):FireServer("grab", { part = part, position = pos })
+			end
+		elseif toolName == "MegaMagnet" then
+			Net.event("ToolAction"):FireServer("toggle")
+		elseif toolName == "Hammer" then
+			Net.event("ToolAction"):FireServer("activate")
+		else
+			local part, pos = targetPartFromMouse()
+			Net.event("ToolAction"):FireServer("activate", { part = part, position = pos, model = part and part:FindFirstAncestorOfClass("Model"), limb = part and part:GetAttribute("LimbName") })
+		end
+	end)
+	tool.Deactivated:Connect(function()
+		if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
+			grabbing = false
+			grabbedPart = nil
+			Net.event("ToolAction"):FireServer("release", { launch = toolName == "GravityGun" and UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) })
+		end
+	end)
+	tool.Unequipped:Connect(function()
+		if grabbing then
+			grabbing = false
+			grabbedPart = nil
+			Net.event("ToolAction"):FireServer("release", { launch = false })
+		end
+	end)
+end
+
+local function hookCharacter(character)
+	character.ChildAdded:Connect(function(child)
+		if child:IsA("Tool") then
+			task.defer(hookTool, child)
+		end
+	end)
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Tool") then
+			hookTool(child)
+		end
+	end
+end
+
+function InputController.start()
+	if player.Character then
+		hookCharacter(player.Character)
+	end
+	player.CharacterAdded:Connect(hookCharacter)
+
+	mouse.Button1Down:Connect(function()
+		local weapon, name = currentWeapon()
+		if weapon then
+			firing = true
+			fireOnce()
+		end
+	end)
+	mouse.Button1Up:Connect(function()
+		firing = false
+	end)
+
+	RunService.Heartbeat:Connect(function()
+		if firing then
+			local weapon, name = currentWeapon()
+			if weapon then
+				local cfg = name and WeaponConfig.WEAPONS[name]
+				if cfg and cfg.Auto then
+					fireOnce()
+				end
+			end
+		end
+		if grabbing and grabbedPart then
+			local unitRay = workspace.CurrentCamera:ScreenPointToRay(mouse.X, mouse.Y)
+			local hitPos = unitRay.Origin + unitRay.Direction * 14
+			Net.event("GrabUpdate"):FireServer(hitPos)
+		end
+	end)
+
+	UserInputService.InputBegan:Connect(function(input, gameProcessed)
+		if gameProcessed then return end
+		if input.KeyCode == Enum.KeyCode.R then
+			Net.event("PhysicsControl"):FireServer("selfRagdoll")
+		elseif input.KeyCode == Enum.KeyCode.M then
+			local uiModule = script.Parent:FindFirstChild("UIController")
+			if uiModule then
+				require(uiModule).toggleMenu()
+			end
+		elseif input.KeyCode == Enum.KeyCode.F then
+			local char = player.Character
+			local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+			local seat = humanoid and humanoid.SeatPart
+			if seat and seat:IsA("VehicleSeat") then
+				local vehicle = seat:FindFirstAncestorOfClass("Model")
+				if vehicle and vehicle:GetAttribute("VehicleKind") == "Tank" then
+					Net.event("VehicleAction"):FireServer("fire", vehicle, mouse.Hit.Position)
+				end
+			end
+		end
+	end)
+end
+
+return InputController
+</ProtectedString></Properties></Item><Item class="Script" referent="RBX50"><Properties><string name="Name">EffectsClient</string><ProtectedString name="Source">local Players = game:GetService("Players")
 local Debris = game:GetService("Debris")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
@@ -5272,242 +5499,57 @@ function EffectsClient.start()
 end
 
 return EffectsClient
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX29"><Properties><string name="Name">InputController</string><ProtectedString name="Source">local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
+</ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX51"><Properties><string name="Name">ClientMain</string><ProtectedString name="Source">local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Net = require(ReplicatedStorage.Modules.Net)
-local WeaponConfig = require(ReplicatedStorage.Config.WeaponConfig)
-
-local InputController = {}
-
-local player = Players.LocalPlayer
-local mouse = player:GetMouse()
-local firing = false
-local grabbing = false
-local grabbedPart = nil
-local lastFire = 0
-
-local function currentWeapon()
-	local char = player.Character
-	if not char then return nil end
-	for _, item in ipairs(char:GetChildren()) do
-		if item:IsA("Tool") and item:GetAttribute("WeaponName") then
-			return item, item:GetAttribute("WeaponName")
-		end
-	end
-	return nil
-end
-
-local function currentTool()
-	local char = player.Character
-	if not char then return nil end
-	for _, item in ipairs(char:GetChildren()) do
-		if item:IsA("Tool") and item:GetAttribute("ToolName") then
-			return item, item:GetAttribute("ToolName")
-		end
-	end
-	return nil
-end
-
-local function muzzleOrigin()
-	local char = player.Character
-	local head = char and char:FindFirstChild("Head")
-	local weapon, name = currentWeapon()
-	if weapon then
-		local handle = weapon:FindFirstChild("Handle")
-		local muzzle = handle and handle:FindFirstChild("Muzzle")
-		if muzzle then
-			return muzzle.WorldPosition
-		end
-	end
-	return head and head.Position or (char and char:GetPivot().Position)
-end
-
-local function aimRay()
-	local origin = muzzleOrigin()
-	local direction = (mouse.Hit.Position - origin)
-	if direction.Magnitude &lt; 1 then
-		direction = workspace.CurrentCamera.CFrame.LookVector
-	end
-	return origin, direction.Unit
-end
-
-local function fireOnce()
-	local weapon, name = currentWeapon()
-	if not name then return end
-	local cfg = WeaponConfig.WEAPONS[name]
-	if not cfg then return end
-	local now = os.clock()
-	if now - lastFire &lt; cfg.Cooldown * 0.95 then return end
-	lastFire = now
-	if cfg.Class == "Melee" then
-		Net.event("MeleeSwing"):FireServer()
-	else
-		local origin, direction = aimRay()
-		Net.event("FireWeapon"):FireServer(origin, direction)
-	end
-end
-
-local function targetPartFromMouse()
-	local unitRay = workspace.CurrentCamera:ScreenPointToRay(mouse.X, mouse.Y)
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { player.Character }
-	local result = workspace:Raycast(unitRay.Origin, unitRay.Direction * 120, params)
-	if result then
-		return result.Instance, result.Position
-	end
-	return nil, nil
-end
-
-local function hookTool(tool)
-	local toolName = tool:GetAttribute("ToolName")
-	if not toolName then return end
-	tool.Activated:Connect(function()
-		if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
-			local part, pos = targetPartFromMouse()
-			if part then
-				grabbing = true
-				grabbedPart = part
-				Net.event("ToolAction"):FireServer("grab", { part = part, position = pos })
-			end
-		elseif toolName == "MegaMagnet" then
-			Net.event("ToolAction"):FireServer("toggle")
-		elseif toolName == "Hammer" then
-			Net.event("ToolAction"):FireServer("activate")
-		else
-			local part, pos = targetPartFromMouse()
-			Net.event("ToolAction"):FireServer("activate", { part = part, position = pos, model = part and part:FindFirstAncestorOfClass("Model"), limb = part and part:GetAttribute("LimbName") })
-		end
-	end)
-	tool.Deactivated:Connect(function()
-		if toolName == "Grabber" or toolName == "GravityGun" or toolName == "Mover" then
-			grabbing = false
-			grabbedPart = nil
-			Net.event("ToolAction"):FireServer("release", { launch = toolName == "GravityGun" and UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) })
-		end
-	end)
-	tool.Unequipped:Connect(function()
-		if grabbing then
-			grabbing = false
-			grabbedPart = nil
-			Net.event("ToolAction"):FireServer("release", { launch = false })
-		end
-	end)
-end
-
-local function hookCharacter(character)
-	character.ChildAdded:Connect(function(child)
-		if child:IsA("Tool") then
-			task.defer(hookTool, child)
-		end
-	end)
-	for _, child in ipairs(character:GetChildren()) do
-		if child:IsA("Tool") then
-			hookTool(child)
-		end
-	end
-end
-
-function InputController.start()
-	if player.Character then
-		hookCharacter(player.Character)
-	end
-	player.CharacterAdded:Connect(hookCharacter)
-
-	mouse.Button1Down:Connect(function()
-		local weapon, name = currentWeapon()
-		if weapon then
-			firing = true
-			fireOnce()
-		end
-	end)
-	mouse.Button1Up:Connect(function()
-		firing = false
-	end)
-
-	RunService.Heartbeat:Connect(function()
-		if firing then
-			local weapon, name = currentWeapon()
-			if weapon then
-				local cfg = name and WeaponConfig.WEAPONS[name]
-				if cfg and cfg.Auto then
-					fireOnce()
-				end
-			end
-		end
-		if grabbing and grabbedPart then
-			local unitRay = workspace.CurrentCamera:ScreenPointToRay(mouse.X, mouse.Y)
-			local hitPos = unitRay.Origin + unitRay.Direction * 14
-			Net.event("GrabUpdate"):FireServer(hitPos)
-		end
-	end)
-
-	UserInputService.InputBegan:Connect(function(input, gameProcessed)
-		if gameProcessed then return end
-		if input.KeyCode == Enum.KeyCode.R then
-			Net.event("PhysicsControl"):FireServer("selfRagdoll")
-		elseif input.KeyCode == Enum.KeyCode.M then
-			require(script.Parent.UIController).toggleMenu()
-		elseif input.KeyCode == Enum.KeyCode.F then
-			local char = player.Character
-			local humanoid = char and char:FindFirstChildOfClass("Humanoid")
-			local seat = humanoid and humanoid.SeatPart
-			if seat and seat:IsA("VehicleSeat") then
-				local vehicle = seat:FindFirstAncestorOfClass("Model")
-				if vehicle and vehicle:GetAttribute("VehicleKind") == "Tank" then
-					Net.event("VehicleAction"):FireServer("fire", vehicle, mouse.Hit.Position)
-				end
-			end
-		end
-	end)
-end
-
-return InputController
-</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX30"><Properties><string name="Name">RagdollClient</string><ProtectedString name="Source">local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
+local UIController = require(script.Parent:WaitForChild("UIController"))
+local EffectsClient = require(script.Parent:WaitForChild("EffectsClient"))
+local InputController = require(script.Parent:WaitForChild("InputController"))
+local RagdollClient = require(script.Parent:WaitForChild("RagdollClient"))
 
 local player = Players.LocalPlayer
 
-local RagdollClient = {}
+local gui = Instance.new("ScreenGui")
+gui.Name = "RagdollSandboxUI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
 
-local function watchCharacter(character)
-	local humanoid = character:WaitForChild("Humanoid", 10)
-	if not humanoid then return end
-	humanoid.BreakJointsOnDeath = false
-	humanoid.RequiresNeck = false
+UIController.init(gui)
 
-	local lastState = nil
-	RunService.Heartbeat:Connect(function()
-		local ragdolled = character:GetAttribute("Ragdolled")
-		if ragdolled == lastState then return end
-		lastState = ragdolled
-		if ragdolled then
-			humanoid.PlatformStand = true
-			humanoid.AutoRotate = false
-			pcall(function()
-				humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
-				humanoid:ChangeState(Enum.HumanoidStateType.Physics)
-			end)
-		else
-			humanoid.PlatformStand = false
-			humanoid.AutoRotate = true
-			pcall(function()
-				humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
-				humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
-			end)
-		end
-	end)
-end
+Net.event("Notify").OnClientEvent:Connect(function(data)
+	UIController.notify(data.text, data.color)
+end)
 
-function RagdollClient.start()
-	if player.Character then
-		watchCharacter(player.Character)
+Net.event("EventState").OnClientEvent:Connect(function(data)
+	UIController.setEventState(data)
+end)
+
+Net.event("PermissionState").OnClientEvent:Connect(function(data)
+	UIController.setPermissionsState(data)
+	if data.settings then
+		EffectsClient.setSettings(data.settings)
 	end
-	player.CharacterAdded:Connect(watchCharacter)
-end
+end)
 
-return RagdollClient
-</ProtectedString></Properties></Item></Item></Item><Item class="Lighting" referent="RBX36"><Properties><string name="Name">Lighting</string></Properties></Item></roblox>
+Net.event("DummyUpdate").OnClientEvent:Connect(function(data)
+	if data and data.model then
+		UIController.showScan(data.data, data.model.Name)
+	end
+end)
+
+Net.event("MapChanged").OnClientEvent:Connect(function(mapName)
+	UIController.notify("Map loaded: " .. tostring(mapName))
+end)
+
+EffectsClient.start()
+InputController.start()
+RagdollClient.start()
+
+print("[ClientMain] Ragdoll Sandbox client ready")
+</ProtectedString></Properties></Item></Item></Item></Item>
+<Item class="SoundService" referent="RBX53"><Properties><string name="Name">SoundService</string><token name="RespectFilteringEnabled">1</token></Properties></Item>
+</roblox>
